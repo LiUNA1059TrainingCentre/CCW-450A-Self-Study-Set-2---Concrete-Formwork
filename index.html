@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCW 450A Self Study Set 2 - Concrete & Formwork</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --correct: #10b981;
+      --correct-bg: rgba(16, 185, 129, 0.15);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.15);
+      --border: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.25rem;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header & Scoreboard */
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .title-group p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .score-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pill span {
+      color: var(--accent);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--correct));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Slide Card */
+    .slide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-unit {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .badge-skill {
+      background: var(--card-alt);
+      color: var(--text);
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--card-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--correct);
+      color: #06281e;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+    }
+
+    /* Rationale / Self-Correction Box */
+    .rationale-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+    }
+
+    .rationale-box.visible {
+      display: block;
+    }
+
+    .rationale-status {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rationale-status.pass {
+      color: var(--correct);
+    }
+
+    .rationale-status.fail {
+      color: var(--wrong);
+    }
+
+    .rationale-text {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn, .action-btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled), .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .action-btn.retry-slide {
+      background: transparent;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .action-btn.retry-slide:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .action-btn.shuffle-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .action-btn.shuffle-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Slide Navigator Grid */
+    .grid-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .grid-header h2 {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .grid-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .grid-dot {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .grid-dot:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .grid-dot.current {
+      outline: 2px solid var(--accent);
+      color: var(--text);
+    }
+
+    .grid-dot.answered-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+
+    .grid-dot.answered-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="header-top">
+        <div class="title-group">
+          <h1>CCW 450A Self Study Set 2 - Concrete & Formwork</h1>
+          <p>Concrete & Formwork • 20-Question Random Draw from 215-Question Bank</p>
+        </div>
+        <div class="score-pills">
+          <div class="pill">Score: <span id="total-score">0 / 0 (0%)</span></div>
+          <div class="pill">Answered: <span id="answered-pill">0 / 20</span></div>
+          <div class="pill">Pool: <span id="pool-size-pill">215</span></div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-pool="ALL" data-filter="ALL">All Topics (215 Bank)</button>
+        <button class="tab-btn" data-pool="FORMWORK" data-filter="ALL">Formwork Only (115)</button>
+        <button class="tab-btn" data-pool="CONCRETE" data-filter="ALL">Concrete Only (100)</button>
+        <button class="tab-btn" data-filter="UNANSWERED">Unanswered Only</button>
+        <button class="tab-btn" data-filter="MISSED">Review Missed Only</button>
+      </div>
+    </header>
+
+    <main class="slide-card" id="slide-container">
+      <div class="slide-meta">
+        <div class="badge-group">
+          <span class="badge badge-unit" id="unit-badge">Formwork</span>
+          <span class="badge badge-skill" id="skill-badge">Bank #1</span>
+        </div>
+        <div class="slide-counter" id="slide-counter">Slide 1 of 20</div>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="rationale-box" id="rationale-box">
+        <div class="rationale-status" id="rationale-status"></div>
+        <div class="rationale-text" id="rationale-text"></div>
+        <button class="action-btn retry-slide" id="retry-slide-btn">Self-Correct / Try This Slide Again</button>
+      </div>
+
+      <div class="controls-bar">
+        <button class="nav-btn" id="prev-btn">← Previous Slide</button>
+        <span style="font-size: 0.8rem; color: var(--muted);">Tip: Use Left / Right Arrow Keys</span>
+        <button class="nav-btn" id="next-btn">Next Slide →</button>
+      </div>
+    </main>
+
+    <section class="grid-panel">
+      <div class="grid-header">
+        <h2>Slide Navigator (20-Question Random Draw)</h2>
+        <div class="grid-actions">
+          <button class="action-btn shuffle-btn" id="shuffle-deck-btn">Shuffle Questions</button>
+          <button class="action-btn" id="reset-all-btn">Reset Current Score</button>
+        </div>
+      </div>
+      <div class="question-grid" id="question-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      // ==================== FORMWORK (1 - 115) ====================
+      {
+        id: 1, topic: "Formwork",
+        q: "_____ nails are used wherever practical since they can be quickly removed.",
+        options: {
+          a: "Duplex",
+          b: "Common",
+          c: "3d finishing",
+          d: "Ring shank"
+        },
+        answer: "a",
+        rationale: "Duplex (double-headed) nails leave the upper head exposed above the wood surface for rapid pulling during form stripping."
+      },
+      {
+        id: 2, topic: "Formwork",
+        q: "Plyform panels are available in _____ mm x _____ mm sheets.",
+        options: {
+          a: "1220 mm x 2440 mm",
+          b: "1240 mm x 2400 mm",
+          c: "1220 mm x 2420 mm nominal",
+          d: "1240 mm x 2420 mm nominal"
+        },
+        answer: "a",
+        rationale: "Standard metric Plyform sheathing panels measure 1220 mm x 2440 mm (equivalent to 4 ft x 8 ft)."
+      },
+      {
+        id: 3, topic: "Formwork",
+        q: "Spread footings for inverted T-shaped foundations are usually formed with _____ planks on residential projects.",
+        options: {
+          a: "2x8",
+          b: "2x6",
+          c: "2x4 dimensional",
+          d: "2x10 dimensional"
+        },
+        answer: "a",
+        rationale: "Residential spread footings are typically 8 inches deep and formed using nominal 2x8 lumber planks."
+      },
+      {
+        id: 4, topic: "Formwork",
+        q: "Spread footings for inverted T-shaped foundations are usually formed with a minimum _____ planks on commercial projects.",
+        options: {
+          a: "2x12",
+          b: "2x10",
+          c: "2x6 dimensional",
+          d: "2x8 dimensional"
+        },
+        answer: "a",
+        rationale: "Commercial spread footings carry heavier structural loads and generally require at least 2x12 planks."
+      },
+      {
+        id: 5, topic: "Formwork",
+        q: "A wall form is subjected to great pressure when concrete is placed. The pressure _____ as the wall height increases.",
+        options: {
+          a: "Increases",
+          b: "Decreases",
+          c: "Stabilizes rapidly",
+          d: "Fluctuates evenly"
+        },
+        answer: "a",
+        rationale: "Lateral hydrostatic pressure from plastic concrete increases proportionally with the vertical head (height) of fluid concrete."
+      },
+      {
+        id: 6, topic: "Formwork",
+        q: "Spread footings are commonly formed with _____ thick planks.",
+        options: {
+          a: '2"',
+          b: '1"',
+          c: '3" nominal lumber',
+          d: '4" nominal lumber'
+        },
+        answer: "a",
+        rationale: "Nominal 2-inch (38 mm) dimensional planks provide the bending stiffness needed between stakes to contain footing concrete."
+      },
+      {
+        id: 7, topic: "Formwork",
+        q: "Proper _____ is required to hold wall forms in position while concrete is being placed.",
+        options: {
+          a: "Bracing",
+          b: "Spacing",
+          c: "Vertical studs",
+          d: "Double walers"
+        },
+        answer: "a",
+        rationale: "Diagonal and horizontal bracing holds aligned wall forms plumb and resists lateral wind and placement forces."
+      },
+      {
+        id: 8, topic: "Formwork",
+        q: "Lumber used for walers, studs, and bracing is usually cut from _____'s.",
+        options: {
+          a: "2x4",
+          b: "4x4",
+          c: "1x2 strapping",
+          d: "2x2 furring"
+        },
+        answer: "a",
+        rationale: "Standard nominal 2x4 framing lumber is the primary material used for formwork studs, double walers, and diagonal braces."
+      },
+      {
+        id: 9, topic: "Formwork",
+        q: "_____ maintain the correct spacing between the form walls. Buttons at the ends of the snap ties hold the steel wedges that are driven behind the walers.",
+        options: {
+          a: "Spreader cones",
+          b: "Spreader cleats",
+          c: "Spreader grooves",
+          d: "Spreader spacers"
+        },
+        answer: "a",
+        rationale: "Plastic or metal spreader cones (or washers) on snap ties keep opposing plywood faces apart at the exact wall thickness."
+      },
+      {
+        id: 10, topic: "Formwork",
+        q: "After forms are stripped from foundation walls, the portion of the snap tie that protrudes from the wall is snapped off at the _____.",
+        options: {
+          a: "Breakbacks",
+          b: "Breakouts",
+          c: "Snap outs",
+          d: "Wedge snaps"
+        },
+        answer: "a",
+        rationale: "Snap ties are manufactured with a weakened notch (breakback) recessed inside the concrete face so the rod snaps cleanly below the surface."
+      },
+      {
+        id: 11, topic: "Formwork",
+        q: "The oldest method of form construction is the _____ method.",
+        options: {
+          a: "Job-built",
+          b: "Simons",
+          c: "Modular gang",
+          d: "Slip-forming"
+        },
+        answer: "a",
+        rationale: "Job-built (stick-built) forming using dimensional lumber and plywood cut and assembled on site is the oldest formwork method."
+      },
+      {
+        id: 12, topic: "Formwork",
+        q: "Panel forms consist of studs and top and bottom plates nailed to a _____ panel.",
+        options: {
+          a: "4' x 8'",
+          b: "4' x 6'",
+          c: "2' x 4' sheet",
+          d: "6' x 8' sheet"
+        },
+        answer: "a",
+        rationale: "Site-built and modular panel forms are commonly framed around standard 4' x 8' sheathing sheets."
+      },
+      {
+        id: 13, topic: "Formwork",
+        q: "Snap ties are laid out horizontally at _____ OC unless designated differently by an engineer.",
+        options: {
+          a: "2 feet",
+          b: "1 foot",
+          c: "16 inches spacing",
+          d: "32 inches spacing"
+        },
+        answer: "a",
+        rationale: "Standard snap tie layout places ties at 2 feet (24 inches) on centre horizontally along the walers."
+      },
+      {
+        id: 14, topic: "Formwork",
+        q: "Foundation walls are constructed over _____.",
+        options: {
+          a: "Footings",
+          b: "Sill plates",
+          c: "Subgrade clay",
+          d: "Crushed gravel"
+        },
+        answer: "a",
+        rationale: "Spread or strip footings distribute the concentrated weight of the foundation wall onto load-bearing soil."
+      },
+      {
+        id: 15, topic: "Formwork",
+        q: "Footings for slab-at-grade foundations may be formed by excavating a trench. _____ insulation is placed along the outer edge of the footing and beneath the outer edge of the slab.",
+        options: {
+          a: "Rigid",
+          b: "Batt",
+          c: "Spray foam",
+          d: "Loose-fill"
+        },
+        answer: "a",
+        rationale: "Closed-cell rigid foam insulation resists soil moisture and ground pressure along slab-on-grade perimeters."
+      },
+      {
+        id: 16, topic: "Formwork",
+        q: "_____ is the construction of indoor and outdoor concrete slabs, patios, walkways, and other flat, concrete horizontal surfaces.",
+        options: {
+          a: "Flatwork",
+          b: "Slab-work",
+          c: "Site ground-work",
+          d: "Horizontal casting"
+        },
+        answer: "a",
+        rationale: "Flatwork refers to horizontal concrete placement and finishing such as floors, driveways, patios, and sidewalks."
+      },
+      {
+        id: 17, topic: "Formwork",
+        q: "A _____ system is used to maintain proper floor elevations in the interior areas of the flatwork.",
+        options: {
+          a: "Screed",
+          b: "Grade",
+          c: "Laser plumb",
+          d: "Ledger rail"
+        },
+        answer: "a",
+        rationale: "Screed rails, pipes, or wet screeds establish accurate finish elevations across wide interior concrete slabs."
+      },
+      {
+        id: 18, topic: "Formwork",
+        q: "_____ joints are used where fresh concrete butts against the edge of a section of concrete that is set.",
+        options: {
+          a: "Construction",
+          b: "Contraction",
+          c: "Isolation",
+          d: "Expansion"
+        },
+        answer: "a",
+        rationale: "Construction joints (bulkhead joints) mark stopping and restarting points between separate concrete placements."
+      },
+      {
+        id: 19, topic: "Formwork",
+        q: "_____ joints are used to prevent cracking between two adjacent sections of concrete.",
+        options: {
+          a: "Control",
+          b: "Isolation",
+          c: "Expansion",
+          d: "Cold pour"
+        },
+        answer: "a",
+        rationale: "Control (contraction) joints create weakened planes that induce shrinkage cracks to form neatly along straight grooves."
+      },
+      {
+        id: 20, topic: "Formwork",
+        q: "_____ joints are used in large sections of flatwork where expansion and contraction forces are anticipated.",
+        options: {
+          a: "Expansion",
+          b: "Control",
+          c: "Construction",
+          d: "Keyed bulkhead"
+        },
+        answer: "a",
+        rationale: "Expansion (isolation) joints use compressible filler strips to absorb thermal movement without buckling adjacent slabs."
+      },
+      {
+        id: 21, topic: "Formwork",
+        q: "Driveways and walkways are constructed for vehicle and pedestrian use. Driveways are _____ to _____ inches thick.",
+        options: {
+          a: "4 to 6",
+          b: "2 to 4",
+          c: "6 to 8 inches deep",
+          d: "8 to 10 inches deep"
+        },
+        answer: "a",
+        rationale: "Residential and light commercial concrete driveways are typically 4 to 6 inches thick to support vehicle wheel loads."
+      },
+      {
+        id: 22, topic: "Formwork",
+        q: "Driveways and walkways are constructed for vehicle and pedestrian use. Driveways are reinforced with _____ or rebar.",
+        options: {
+          a: "Welded wire mesh",
+          b: "Synthetic fibers",
+          c: "Structural steel channels",
+          d: "Galvanized tie wire"
+        },
+        answer: "a",
+        rationale: "Welded wire reinforcement (mesh) or reinforcing steel bars hold hairline shrinkage cracks tightly together in driveways."
+      },
+      {
+        id: 23, topic: "Formwork",
+        q: "Public sidewalks, front walks, and service walks are commonly located around residential structures. Walkways are usually _____ inches thick, although thicker slabs reinforced with rebar may be required where vehicles pass over.",
+        options: {
+          a: "4 inches",
+          b: "3 inches",
+          c: "5 inches minimum",
+          d: "6 inches minimum"
+        },
+        answer: "a",
+        rationale: "Standard pedestrian sidewalks and walkways are 4 inches (100 mm) thick unless crossing a driveway apron."
+      },
+      {
+        id: 24, topic: "Formwork",
+        q: "In most slab-on-grade floors, the top surface of the slab is at least _____ inches above the finish grade level at the perimeter of the foundation walls.",
+        options: {
+          a: '8"',
+          b: '4"',
+          c: '6" clearance',
+          d: '10" clearance'
+        },
+        answer: "a",
+        rationale: "Keeping the top of a slab-on-grade at least 8 inches (200 mm) above exterior finish grade protects framing and interiors from surface runoff."
+      },
+      {
+        id: 25, topic: "Formwork",
+        q: "Floor slabs for residential buildings are a minimum of _____ inches thick. Thicker floor slabs may be required in commercial structures that support heavy loads.",
+        options: {
+          a: '4"',
+          b: '5"',
+          c: '6" minimum',
+          d: '8" minimum'
+        },
+        answer: "a",
+        rationale: "Residential concrete basement and garage floor slabs require a minimum thickness of 4 inches (102 mm)."
+      },
+      {
+        id: 26, topic: "Formwork",
+        q: "Rigid insulation is recommended around the perimeter of a slab to reduce heat loss. The insulation should be at least _____\" thick.",
+        options: {
+          a: '2"',
+          b: '1"',
+          c: '1.5" rigid board',
+          d: '2.5" rigid board'
+        },
+        answer: "a",
+        rationale: "At least 2 inches (50 mm) of rigid foam insulation provides effective thermal resistance at slab perimeters."
+      },
+      {
+        id: 27, topic: "Formwork",
+        q: "Rigid insulation is recommended around the perimeter of a slab to reduce heat loss. The insulation should extend _____\" vertically below grade level or _____\" horizontally under the concrete slab.",
+        options: {
+          a: '24" or 24"',
+          b: '12" or 24"',
+          c: '24" or 12" depth',
+          d: '24" or 36" depth'
+        },
+        answer: "a",
+        rationale: "Perimeter slab insulation typically extends 24 inches (600 mm) vertically down the foundation wall or 24 inches horizontally under the slab edge."
+      },
+      {
+        id: 28, topic: "Formwork",
+        q: "Vapour barriers are used to contain _____ beneath the slab.",
+        options: {
+          a: "Ground moisture",
+          b: "Subgrade silt",
+          c: "Crushed aggregates",
+          d: "Organic topsoil"
+        },
+        answer: "a",
+        rationale: "Polyethylene vapour barriers block capillary ground moisture and soil gases from migrating upward through concrete floor slabs."
+      },
+      {
+        id: 29, topic: "Formwork",
+        q: "A _____ is a wood or metal straightedge used for screeding concrete.",
+        options: {
+          a: "Strike board",
+          b: "Level board",
+          c: "Finishing darby",
+          d: "Magnesium float"
+        },
+        answer: "a",
+        rationale: "A strike board (screed board) rides along form tops or screed guides to strike off excess concrete to grade."
+      },
+      {
+        id: 30, topic: "Formwork",
+        q: "A _____ joint is a groove made in a horizontal or vertical concrete surface to create a weakened plane and control the location of cracking.",
+        options: {
+          a: "Control",
+          b: "Isolation",
+          c: "Expansion",
+          d: "Construction"
+        },
+        answer: "a",
+        rationale: "Control joints are tooled or saw-cut grooves that guide natural drying-shrinkage cracks along predetermined straight lines."
+      },
+      {
+        id: 31, topic: "Formwork",
+        q: "Control joints must penetrate a minimum depth of _____ the slab thickness.",
+        options: {
+          a: "One-fourth",
+          b: "One-third",
+          c: "One-tenth of",
+          d: "One-eighth of"
+        },
+        answer: "a",
+        rationale: "Cutting or tooling control joints to at least one-fourth (25%) of the slab thickness creates enough stress concentration to trigger cracking cleanly."
+      },
+      {
+        id: 32, topic: "Formwork",
+        q: "The recommended spacing for control joints is _____' to _____'.",
+        options: {
+          a: "10' to 12'",
+          b: "8' to 10'",
+          c: "12' to 15' intervals",
+          d: "15' to 20' intervals"
+        },
+        answer: "a",
+        rationale: "For standard 4-inch slabs, control joints are commonly spaced every 10 to 12 feet in both directions to form roughly square panels."
+      },
+      {
+        id: 33, topic: "Formwork",
+        q: "When using caulking for an expansion joint, an oiled, wedge-shaped strip is placed against the foundation wall before the slab is placed. The strip should be _____ mm (_____\") thick with the width equal to the thickness of the floor slab.",
+        options: {
+          a: '13 mm or (1/2")',
+          b: '10 mm or (3/8")',
+          c: '25 mm or (1") wide',
+          d: '50 mm or (2") wide'
+        },
+        answer: "a",
+        rationale: "A 13 mm (1/2 inch) oiled bevelled wood strip forms a clean joint recess that is removed after curing and filled with elastomeric sealant."
+      },
+      {
+        id: 34, topic: "Formwork",
+        q: "When using an asphalt-impregnated strip for expansion joint, a _____ mm (_____\") thick pre-moulded strip is placed against the foundation wall.",
+        options: {
+          a: '13 mm or (1/2")',
+          b: '10 mm or (3/8")',
+          c: '25 mm or (1") strip',
+          d: '50 mm or (2") strip'
+        },
+        answer: "a",
+        rationale: "Pre-moulded asphalt-impregnated expansion joint filler strips are typically 13 mm (1/2 inch) thick and remain permanently in place."
+      },
+      {
+        id: 35, topic: "Formwork",
+        q: "_____ is heavy-gauge wire joined in a grid and used to reinforce and increase the tensile strength of concrete.",
+        options: {
+          a: "Welded wire reinforcement",
+          b: "Deformed steel rebar",
+          c: "Vertical strongbacks",
+          d: "Breakback snap ties"
+        },
+        answer: "a",
+        rationale: "Welded wire reinforcement (WWR / mesh) consists of longitudinal and transverse steel wires resistance-welded at intersections into a grid."
+      },
+      {
+        id: 36, topic: "Formwork",
+        q: "A _____ helps to secure the bottom of a foundation wall to the footing.",
+        options: {
+          a: "Keyway",
+          b: "Waler",
+          c: "Snap tie",
+          d: "Bulkhead"
+        },
+        answer: "a",
+        rationale: "A keyway groove cast into the top of the footing interlocks mechanically with the base of the foundation wall to resist lateral soil shear."
+      },
+      {
+        id: 37, topic: "Formwork",
+        q: "_____ should be clean and free of loose rust and other debris, form oil, and form-release oil when installed in forms.",
+        options: {
+          a: "Rebar",
+          b: "Wedges",
+          c: "Steel walers",
+          d: "Panel clamps"
+        },
+        answer: "a",
+        rationale: "Form-release oil or loose scale on reinforcing steel acts as a bond breaker and prevents concrete from gripping the rebar deformations."
+      },
+      {
+        id: 38, topic: "Formwork",
+        q: "Rebar projecting from the footing will be tied to reinforcing steel in the foundation wall. The rebar is temporarily _____ to ensure worker safety.",
+        options: {
+          a: "Capped",
+          b: "Painted",
+          c: "Wrapped tight",
+          d: "Bent flat"
+        },
+        answer: "a",
+        rationale: "Protective rebar caps (or wooden troughs) must be placed over exposed vertical dowel ends to prevent impalement injuries."
+      },
+      {
+        id: 39, topic: "Formwork",
+        q: "Many patented panel systems are aligned and secured with wood braces, which are equipped with metal _____ on their upper ends, to assist with the adjustment of the forms.",
+        options: {
+          a: "Turnbuckles",
+          b: "Wedge bolts",
+          c: "Duplex nails",
+          d: "Snap-ties"
+        },
+        answer: "a",
+        rationale: "Threaded metal turnbuckles allow fine push-pull adjustment to plumb wall forms accurately."
+      },
+      {
+        id: 40, topic: "Formwork",
+        q: "The _____ can be used to layout building corners.",
+        options: {
+          a: "3-4-5 method",
+          b: "Builder's level",
+          c: "Chalk line and plumb",
+          d: "Rotating laser level"
+        },
+        answer: "a",
+        rationale: "Using multiples of 3, 4, and 5 units establishes a true 90-degree right triangle when laying out building corners."
+      },
+      {
+        id: 41, topic: "Formwork",
+        q: "Basement floors have concrete slabs that are a minimum of _____ mm (_____\") thick.",
+        options: {
+          a: '102 mm (4")',
+          b: '152 mm (6")',
+          c: '203 mm (8") slab',
+          d: '254 mm (10") slab'
+        },
+        answer: "a",
+        rationale: "Standard residential basement concrete slabs are poured to a minimum thickness of 102 mm (4 inches)."
+      },
+      {
+        id: 42, topic: "Formwork",
+        q: "_____ require that foundation walls extend above the outside grade level to prevent water from entering the building.",
+        options: {
+          a: "Building codes",
+          b: "Site developers",
+          c: "Structural engineers",
+          d: "General contractors"
+        },
+        answer: "a",
+        rationale: "National and provincial building codes mandate minimum foundation wall height above finished exterior grade to protect wood framing from moisture."
+      },
+      {
+        id: 43, topic: "Formwork",
+        q: "A common requirement is that foundation walls extend at least _____ mm (_____\") above the finish grade.",
+        options: {
+          a: '152 mm (6")',
+          b: '102 mm (4")',
+          c: '203 mm (8") minimum',
+          d: '254 mm (10") minimum'
+        },
+        answer: "a",
+        rationale: "Building codes commonly require at least 152 mm (6 inches) of exposed concrete foundation wall between exterior finish grade and wood framing."
+      },
+      {
+        id: 44, topic: "Formwork",
+        q: "A _____ is a wood member placed on top of a wall.",
+        options: {
+          a: "Sill plate",
+          b: "Top waler",
+          c: "Keyway strip",
+          d: "Chamfer strip"
+        },
+        answer: "a",
+        rationale: "A pressure-treated sill plate is anchored onto the top of the concrete foundation wall to support floor joists."
+      },
+      {
+        id: 45, topic: "Formwork",
+        q: "The foundation wall should measure a minimum of _____ m (_____') from the floor slab to the bottom of the ceiling joists to allow adequate headroom in the basement.",
+        options: {
+          a: "2.1 m (7')",
+          b: "1.8 m (6')",
+          c: "2.4 m (8') ceiling",
+          d: "3.0 m (10') ceiling"
+        },
+        answer: "a",
+        rationale: "A minimum finished height of 2.1 m (7 feet) from the basement floor slab to the underside of joists provides proper headroom."
+      },
+      {
+        id: 46, topic: "Formwork",
+        q: "Eight-foot-high walls above the footing are commonly used to provide a clearance of _____ m (_____\") above a minimum thickness floor slab.",
+        options: {
+          a: "2.36 m (7'-8\")",
+          b: "2.10 m (7'-0\")",
+          c: "2.40 m (8'-0\") clear",
+          d: "3.00 m (10'-0\") clear"
+        },
+        answer: "a",
+        rationale: "Pouring an 8'-0\" foundation wall above the footing leaves 7'-8\" (2.36 m) of clear height once the 4\" basement slab is poured on top of the footing."
+      },
+      {
+        id: 47, topic: "Formwork",
+        q: "A _____ material such as asphalt is often applied to the outside surface of the wall for waterproofing.",
+        options: {
+          a: "Bituminous",
+          b: "Cementitious",
+          c: "Elastomeric",
+          d: "Polyurethane"
+        },
+        answer: "a",
+        rationale: "Bituminous coatings (asphalt or coal-tar emulsions) seal exterior below-grade concrete walls against soil dampness."
+      },
+      {
+        id: 48, topic: "Formwork",
+        q: "Footing forms for a full basement foundation are constructed after the _____ work has been completed.",
+        options: {
+          a: "Excavation",
+          b: "Backfilling",
+          c: "Rough plumbing",
+          d: "Site surveying"
+        },
+        answer: "a",
+        rationale: "Bulk excavation down to undisturbed load-bearing soil must be completed before footing forms can be set."
+      },
+      {
+        id: 49, topic: "Formwork",
+        q: "Excavations for below-grade basements should extend at least 0.6 m (2') outside the _____ to provide ample working space for the formwork.",
+        options: {
+          a: "Building lines",
+          b: "Property lines",
+          c: "Perimeter trench",
+          d: "Footing keyway"
+        },
+        answer: "a",
+        rationale: "Over-excavating at least 0.6 m (2 feet) beyond the building lines gives workers safe room to erect, brace, and strip foundation forms."
+      },
+      {
+        id: 50, topic: "Formwork",
+        q: "Which type of footing can be used in firm and stable soil, and is formed by digging a trench to the dimensions of the footing and filling it with concrete?",
+        options: {
+          a: "Earth-formed",
+          b: "Grade beam",
+          c: "Stepped pier",
+          d: "Cantilevered"
+        },
+        answer: "a",
+        rationale: "In firm, cohesive, self-supporting soils, earth-formed (trench-cut) footings use the neatly excavated soil walls themselves as the forms."
+      },
+      {
+        id: 51, topic: "Formwork",
+        q: "A _____ is a tapered groove formed in concrete at the top surface of a spread footing.",
+        options: {
+          a: "Keyway",
+          b: "Chamfer",
+          c: "Bulkhead",
+          d: "Saw kerf"
+        },
+        answer: "a",
+        rationale: "A tapered bevelled 2x4 or plastic keyway strip pressed into the wet footing top forms a shear-resisting groove for the wall."
+      },
+      {
+        id: 52, topic: "Formwork",
+        q: "A _____ should be applied to formwork panels to make it easier to strip the panels from the hardened concrete.",
+        options: {
+          a: "Form release agent",
+          b: "Bituminous coating",
+          c: "Curing membrane",
+          d: "Bonding adhesive"
+        },
+        answer: "a",
+        rationale: "Form release agents prevent concrete paste from bonding to wood or steel faces, easing stripping and extending form life."
+      },
+      {
+        id: 53, topic: "Formwork",
+        q: "If possible, holes for the _____ should be drilled in the panels before they are erected.",
+        options: {
+          a: "Snap-ties",
+          b: "Turnbuckles",
+          c: "Loop ties",
+          d: "Anchor bolts"
+        },
+        answer: "a",
+        rationale: "Pre-drilling snap-tie holes in stacked panels ensures accurate alignment on both wall faces and speeds up erection."
+      },
+      {
+        id: 54, topic: "Formwork",
+        q: "Form-release agents must not come in contact with _____.",
+        options: {
+          a: "Rebar",
+          b: "Plywood",
+          c: "Steel walers",
+          d: "Plastic cones"
+        },
+        answer: "a",
+        rationale: "Release oil on reinforcing bars destroys mechanical bond between the steel and hardened concrete."
+      },
+      {
+        id: 55, topic: "Formwork",
+        q: "_____ is the most common means of applying form-release agents.",
+        options: {
+          a: "Spraying",
+          b: "Rolling",
+          c: "Mopping",
+          d: "Wiping"
+        },
+        answer: "a",
+        rationale: "Low-pressure tank sprayers apply a fast, thin, uniform film of form-release oil across large form surfaces."
+      },
+      {
+        id: 56, topic: "Formwork",
+        q: "After all wall panels have been positioned and the walers and strongbacks (if required) have been attached, the wall is _____ and _____.",
+        options: {
+          a: "Aligned and braced",
+          b: "Erected and stripped",
+          c: "Secured and grouted",
+          d: "Levelled and poured"
+        },
+        answer: "a",
+        rationale: "Once panels, walers, and strongbacks are assembled, the wall form is plumbed/aligned to string lines and braced rigidly."
+      },
+      {
+        id: 57, topic: "Formwork",
+        q: "Braces are usually placed _____ m to _____ m (_____' to _____') apart.",
+        options: {
+          a: "1.8 m to 2.4 m (6' to 8')",
+          b: "1.8 m to 2.1 m (6' to 7')",
+          c: "1.2 m to 3.0 m (4' to 10') spacing",
+          d: "2.4 m to 3.0 m (8' to 10') spacing"
+        },
+        answer: "a",
+        rationale: "Diagonal wall form braces are typically spaced every 1.8 m to 2.4 m (6 to 8 feet) along the length of the wall."
+      },
+      {
+        id: 58, topic: "Formwork",
+        q: "Wood braces are equipped with _____ at their lower ends to allow wall panels to be aligned.",
+        options: {
+          a: "Wedges",
+          b: "Stiffeners",
+          c: "Turnbuckles",
+          d: "Steel stakes"
+        },
+        answer: "a",
+        rationale: "Opposing wooden wedges at the staked foot of a wood brace allow fine length adjustments to plumb the wall."
+      },
+      {
+        id: 59, topic: "Formwork",
+        q: "Concrete for tall buildings is placed one storey at a time; therefore, a _____ construction joint occurs at each floor level.",
+        options: {
+          a: "Horizontal",
+          b: "Vertical",
+          c: "Expansion",
+          d: "Contraction"
+        },
+        answer: "a",
+        rationale: "Pouring multi-storey walls or columns lift-by-lift creates horizontal construction joints at each floor level."
+      },
+      {
+        id: 60, topic: "Formwork",
+        q: "It may be necessary to place concrete for long walls in sections, creating _____ construction joints.",
+        options: {
+          a: "Vertical",
+          b: "Horizontal",
+          c: "Isolation",
+          d: "Expansion"
+        },
+        answer: "a",
+        rationale: "Stopping a long wall pour at an intermediate bulkhead creates a vertical construction joint between wall pours."
+      },
+      {
+        id: 61, topic: "Formwork",
+        q: "When constructing long walls, craftworkers must place _____ inside or at the end of the wall.",
+        options: {
+          a: "Bulkhead",
+          b: "Stiffback",
+          c: "Turnbuckle",
+          d: "Sill plate"
+        },
+        answer: "a",
+        rationale: "A bulkhead closes off the open end of a wall form or divides a long wall into manageable pour sections."
+      },
+      {
+        id: 62, topic: "Formwork",
+        q: "A _____ is used to attach a brace to a waler or stiffback.",
+        options: {
+          a: "Brace plate",
+          b: "Metal wedge",
+          c: "Turnbuckle",
+          d: "Bulkhead"
+        },
+        answer: "a",
+        rationale: "Steel brace plates (brackets) bolt or nail to walers/strongbacks to provide a pivoted connection for diagonal braces."
+      },
+      {
+        id: 63, topic: "Formwork",
+        q: "A traditional method for providing for door and window openings is to use wood window and door _____.",
+        options: {
+          a: "Bucks",
+          b: "Sleeves",
+          c: "Headers",
+          d: "Lintels"
+        },
+        answer: "a",
+        rationale: "Window and door bucks are box-like wooden frames set inside wall forms to block out rough openings in the concrete."
+      },
+      {
+        id: 64, topic: "Formwork",
+        q: "Rebar assemblies are raised into position with a _____ and positioned in the wall forms.",
+        options: {
+          a: "Crane",
+          b: "Backhoe",
+          c: "Boom truck",
+          d: "Excavator"
+        },
+        answer: "a",
+        rationale: "Prefabricated heavy wall and column rebar cages are hoisted and lowered into forms using a crane."
+      },
+      {
+        id: 65, topic: "Formwork",
+        q: "The load-carrying capacity is the _____, which is the amount of pressure against the individual tie when placing concrete in the forms.",
+        options: {
+          a: "Working load value",
+          b: "Resting load value",
+          c: "Live load rating",
+          d: "Dead load rating"
+        },
+        answer: "a",
+        rationale: "Form ties are rated by their safe working load (SWL) value, incorporating a safety factor below ultimate breaking strength."
+      },
+      {
+        id: 66, topic: "Formwork",
+        q: "Snap ties are commonly used with double or single waler systems and are available for wall thicknesses ranging from _____\" to _____\" .",
+        options: {
+          a: '4" to 24"',
+          b: '6" to 26"',
+          c: '8" to 32" width',
+          d: '10" to 48" width'
+        },
+        answer: "a",
+        rationale: "Standard snap ties are stocked for residential and light commercial walls from 4 inches up to 24 inches thick."
+      },
+      {
+        id: 67, topic: "Formwork",
+        q: "Snap ties are tightened by driving slotted metal wedges behind the _____ at the ends of the ties.",
+        options: {
+          a: "Button",
+          b: "Groove",
+          c: "Limiter",
+          d: "Breakback"
+        },
+        answer: "a",
+        rationale: "Slotted steel tie wedges slide over the tie rod and bear against the upset button head on the outer end."
+      },
+      {
+        id: 68, topic: "Formwork",
+        q: "Light form ties have safe working load values of _____ lb or less.",
+        options: {
+          a: "3000 lb",
+          b: "3250 lb",
+          c: "3500 lb maximum",
+          d: "3750 lb maximum"
+        },
+        answer: "a",
+        rationale: "Standard light-duty snap ties typically have a safe working load rating of 2,250 lb to 3,000 lb or less."
+      },
+      {
+        id: 69, topic: "Formwork",
+        q: "Small plastic cones or metal washers on snap ties act as _____ between the walls.",
+        options: {
+          a: "Spacers",
+          b: "Braces",
+          c: "Dividers",
+          d: "Restrictors"
+        },
+        answer: "a",
+        rationale: "Cones or fixed spreader washers bear against the inside plywood faces to hold exact wall thickness."
+      },
+      {
+        id: 70, topic: "Formwork",
+        q: "A _____, consisting of a grooved section next to the tapered edge of the cone allows the tie to be broken off (snapped) after the concrete has hardened and the forms have been removed.",
+        options: {
+          a: "Breakback",
+          b: "Breakaway",
+          c: "Disconnector",
+          d: "Snapper"
+        },
+        answer: "a",
+        rationale: "The breakback crimp or notch weakens the steel rod at a controlled depth inside the cone so it twists off cleanly."
+      },
+      {
+        id: 71, topic: "Formwork",
+        q: "Medium to heavy ties are _____.",
+        options: {
+          a: "Internal disconnecting ties",
+          b: "External disconnecting ties",
+          c: "Internal connecting ties",
+          d: "External connecting ties"
+        },
+        answer: "a",
+        rationale: "Heavy coil ties, taper ties, and she-bolts are internal disconnecting ties whose outer bolts unscrew from an internal coil or cone."
+      },
+      {
+        id: 72, topic: "Formwork",
+        q: "Traditional heavy construction panel forming methods use vertical 2x4 studs spaced _____\" to _____\" OC.",
+        options: {
+          a: '12" to 16"',
+          b: '10" to 14"',
+          c: '14" to 18" spacing',
+          d: '16" to 24" spacing'
+        },
+        answer: "a",
+        rationale: "Closely spaced vertical 2x4 studs at 12\" to 16\" on centre prevent plywood sheathing from bowing under heavy pour pressures."
+      },
+      {
+        id: 73, topic: "Formwork",
+        q: "Ties such as waler rods, coil ties, and taper ties are used for heavier and thicker walls where greater _____ is exerted during concrete placement.",
+        options: {
+          a: "Pressure",
+          b: "Vibration",
+          c: "Resistance",
+          d: "Consolidation"
+        },
+        answer: "a",
+        rationale: "Tall or thick walls generate high lateral concrete pressure that exceeds the 3,000 lb capacity of light snap ties."
+      },
+      {
+        id: 74, topic: "Formwork",
+        q: "Columns and pilasters support the _____ which in turn tie into and support the floor and roof systems.",
+        options: {
+          a: "Beams",
+          b: "Joists",
+          c: "Trusses",
+          d: "Walls"
+        },
+        answer: "a",
+        rationale: "Vertical columns and pilasters transfer heavy structural loads from horizontal girders and beams down to the footings."
+      },
+      {
+        id: 75, topic: "Formwork",
+        q: "_____ are projections from the face of a wall, which add strength to the wall and may also support the ends of beams.",
+        options: {
+          a: "Pilasters",
+          b: "Columns",
+          c: "Keyways",
+          d: "Walers"
+        },
+        answer: "a",
+        rationale: "Pilasters are thickened vertical column-like piers built integrally into a wall to stiffen it and carry concentrated beam reactions."
+      },
+      {
+        id: 76, topic: "Formwork",
+        q: "_____ forms are subject to much greater pressure than wall forms when concrete is being placed.",
+        options: {
+          a: "Column",
+          b: "Footing",
+          c: "Slab-on-grade",
+          d: "Elevated slab"
+        },
+        answer: "a",
+        rationale: "Columns have small cross-sections and are filled rapidly from top to bottom, creating full liquid-head hydrostatic pressure."
+      },
+      {
+        id: 77, topic: "Formwork",
+        q: "_____ may be installed on form walls to provide the concrete with a wood grain, stone, brick, or other texture.",
+        options: {
+          a: "Form liners",
+          b: "Form inserts",
+          c: "Steel stamps",
+          d: "Pipe sleeves"
+        },
+        answer: "a",
+        rationale: "Architectural elastomeric or plastic form liners fasten inside form faces to imprint decorative textures onto cured concrete."
+      },
+      {
+        id: 78, topic: "Formwork",
+        q: "The height of a column is typically _____ times its largest horizontal dimension.",
+        options: {
+          a: "Three",
+          b: "Two",
+          c: "Four times",
+          d: "Five times"
+        },
+        answer: "a",
+        rationale: "By structural definition, a column has a height at least three times greater than its least lateral dimension."
+      },
+      {
+        id: 79, topic: "Formwork",
+        q: "Hinged metal _____ are often used to tie together the column form sides.",
+        options: {
+          a: "Scissor clamps",
+          b: "Turnbuckles",
+          c: "Steel wedges",
+          d: "Raker braces"
+        },
+        answer: "a",
+        rationale: "Adjustable steel column clamps (scissor clamps) wrap around all four sides of a column form and lock with wedges to resist bursting."
+      },
+      {
+        id: 80, topic: "Formwork",
+        q: "The major considerations in designing a foundation for a large concrete building are the size and weight of the building and the _____ on the job site.",
+        options: {
+          a: "Soil conditions",
+          b: "Moisture content",
+          c: "Labour crew size",
+          d: "Excavation fleet"
+        },
+        answer: "a",
+        rationale: "Bearing capacity, water table, and stability of the underlying soil strata govern whether spread footings, piles, or caissons are required."
+      },
+      {
+        id: 81, topic: "Formwork",
+        q: "Excavations for heavy construction foundations may require tiebacks and bracing to provide lateral support for exposed walls of _____.",
+        options: {
+          a: "Excavated pits",
+          b: "Nearby trenches",
+          c: "Adjacent buildings",
+          d: "Underground vaults"
+        },
+        answer: "a",
+        rationale: "Deep foundation pits rely on soldier piles, lagging, rakers, or earth tieback anchors to prevent the vertical excavation walls from collapsing."
+      },
+      {
+        id: 82, topic: "Formwork",
+        q: "_____ are column-like structural members that carry building loads through non-load-bearing soil to lower levels of bearing soil.",
+        options: {
+          a: "Piles",
+          b: "Casings",
+          c: "Caissons",
+          d: "Grade beams"
+        },
+        answer: "a",
+        rationale: "Piles are slender deep-foundation elements driven or drilled through weak upper soils to transfer structural loads to firm strata."
+      },
+      {
+        id: 83, topic: "Formwork",
+        q: "An _____ is used to remove driven piles from the ground.",
+        options: {
+          a: "Extractor",
+          b: "Excavator",
+          c: "Hydraulic jack",
+          d: "Automatic winch"
+        },
+        answer: "a",
+        rationale: "A vibratory or impact pile extractor grips the pile head and applies upward pulling blows to withdraw sheet or bearing piles."
+      },
+      {
+        id: 84, topic: "Formwork",
+        q: "Piles are placed into the ground with a _____.",
+        options: {
+          a: "Pile-driving rig",
+          b: "Tower crane",
+          c: "Standard boom truck",
+          d: "Hydraulic backhoe"
+        },
+        answer: "a",
+        rationale: "A specialized pile-driving rig with vertical leads and a diesel, hydraulic, or vibratory hammer drives piles accurately."
+      },
+      {
+        id: 85, topic: "Formwork",
+        q: "_____ with special attachments can also be used to drive piles.",
+        options: {
+          a: "Excavator",
+          b: "Mobile crane",
+          c: "Lattice crane",
+          d: "Tower crane"
+        },
+        answer: "a",
+        rationale: "Hydraulic excavators fitted with boom-mounted vibratory plate/pile driver attachments are widely used to drive sheet and H-piles."
+      },
+      {
+        id: 86, topic: "Formwork",
+        q: "_____ must penetrate completely through unstable soil layers to the firm, load-bearing soil below.",
+        options: {
+          a: "Bearing piles",
+          b: "Friction piles",
+          c: "Sheet piles",
+          d: "Timber piles"
+        },
+        answer: "a",
+        rationale: "End-bearing piles act like columns transferring the full building load through weak soil directly onto rock or dense bearing strata."
+      },
+      {
+        id: 87, topic: "Formwork",
+        q: "What are the 3 main types of piles?",
+        options: {
+          a: "Bearing, friction, and sheet piles",
+          b: "Friction, bearing, and wood piles",
+          c: "Wood, sheet, and bearing piles",
+          d: "Sheet, friction, and steel piles"
+        },
+        answer: "a",
+        rationale: "By structural function, the three primary pile categories are end-bearing piles, skin-friction piles, and earth-retaining sheet piles."
+      },
+      {
+        id: 88, topic: "Formwork",
+        q: "_____ do not need to penetrate to load-bearing soil. Rather, these types of piles only need to reach a point where soil resistance is sufficient to support a portion of the load.",
+        options: {
+          a: "Friction piles",
+          b: "Bearing piles",
+          c: "Sheet piles",
+          d: "Timber piles"
+        },
+        answer: "a",
+        rationale: "Friction piles support structural loads through skin friction and adhesion along the surface area of the pile shaft embedded in soil."
+      },
+      {
+        id: 89, topic: "Formwork",
+        q: "_____ are not intended to carry vertical loads; their primary purpose is to resist horizontal pressure.",
+        options: {
+          a: "Sheet piles",
+          b: "Bearing piles",
+          c: "Friction piles",
+          d: "Timber piles"
+        },
+        answer: "a",
+        rationale: "Interlocking sheet piles form continuous retaining walls and cofferdams that resist lateral earth and water pressure."
+      },
+      {
+        id: 90, topic: "Formwork",
+        q: "A _____ is a steel device placed on the head of a pile to receive the blows from the pile-driving rig and protect the pile while it is being driven.",
+        options: {
+          a: "Driving head",
+          b: "Driving shoe",
+          c: "Pile shoe",
+          d: "Pile cap"
+        },
+        answer: "a",
+        rationale: "A driving head (helmet/anvil cap) fits over the top of the pile to distribute hammer impact evenly and prevent brooming or cracking."
+      },
+      {
+        id: 91, topic: "Formwork",
+        q: "A _____ is attached to a pile tip to prevent the pile from breaking while it is being driven.",
+        options: {
+          a: "Pile shoe",
+          b: "Pile head",
+          c: "Driving head",
+          d: "Bearing cap"
+        },
+        answer: "a",
+        rationale: "A hardened steel pile shoe reinforces the bottom tip of wood or H-piles so they penetrate boulders and hardpan without splitting."
+      },
+      {
+        id: 92, topic: "Formwork",
+        q: "_____ are usually fabricated in a factory and are delivered to a job site, where they are driven into the ground.",
+        options: {
+          a: "Precast piles",
+          b: "Bearing piles",
+          c: "Friction piles",
+          d: "Cast-in-place"
+        },
+        answer: "a",
+        rationale: "Precast concrete piles are cast, prestressed, and cured in a controlled plant before shipping to the site for driving."
+      },
+      {
+        id: 93, topic: "Formwork",
+        q: "A load-bearing column rests on top of the _____.",
+        options: {
+          a: "Concrete pile cap",
+          b: "Concrete floor slab",
+          c: "Aggregate sub-base",
+          d: "Reinforced wall"
+        },
+        answer: "a",
+        rationale: "A thick reinforced concrete pile cap ties a cluster of piles together and distributes the column load evenly across them."
+      },
+      {
+        id: 94, topic: "Formwork",
+        q: "A _____ concrete mixture is used for cast-in-place piles.",
+        options: {
+          a: "High-slump",
+          b: "Low-slump",
+          c: "High-strength",
+          d: "Dry-pack grout"
+        },
+        answer: "a",
+        rationale: "A fluid high-slump concrete mix flows readily down deep casings and around rebar cages without honeycombing."
+      },
+      {
+        id: 95, topic: "Formwork",
+        q: "_____ concrete piles require that a casing be driven into the ground before concrete is placed.",
+        options: {
+          a: "Cast-in-place",
+          b: "Pre-cast",
+          c: "Tubular steel",
+          d: "Drilled micro"
+        },
+        answer: "a",
+        rationale: "Cased cast-in-place piles use a driven steel shell or pipe to hold back unstable soil while concrete is poured inside."
+      },
+      {
+        id: 96, topic: "Formwork",
+        q: "As the casing is driven into the ground, soil is removed within the casing with an _____ or other special mechanism.",
+        options: {
+          a: "Auger",
+          b: "Excavator",
+          c: "Auto-shovel",
+          d: "Vac-truck"
+        },
+        answer: "a",
+        rationale: "A helical earth auger drills out the soil core from inside the driven pile casing prior to placing rebar and concrete."
+      },
+      {
+        id: 97, topic: "Formwork",
+        q: "_____ piles are used with wood lagging to restrain the earth around deep excavations.",
+        options: {
+          a: "H-shaped",
+          b: "Sheet",
+          c: "Wood",
+          d: "Tubular"
+        },
+        answer: "a",
+        rationale: "Steel H-piles (soldier piles) have recessed flanges that hold horizontal timber lagging boards securely in place."
+      },
+      {
+        id: 98, topic: "Formwork",
+        q: "_____ piles, also referred to as pipe piles, are normally filled with concrete after they have been driven.",
+        options: {
+          a: "Tubular",
+          b: "Pedestal",
+          c: "H-shaped",
+          d: "Caisson"
+        },
+        answer: "a",
+        rationale: "Tubular steel pipe piles are driven open- or closed-ended and then filled with concrete for high axial capacity."
+      },
+      {
+        id: 99, topic: "Formwork",
+        q: "_____ are smaller diameter drilled and grouted piles that contain high-strength cement grout and steel reinforcement.",
+        options: {
+          a: "Micropiles",
+          b: "Steel piles",
+          c: "Tubular piles",
+          d: "Step-tapered"
+        },
+        answer: "a",
+        rationale: "Micropiles (typically under 300 mm diameter) use high-strength grout and heavy steel bar/casing for underpinning and tight-access sites."
+      },
+      {
+        id: 100, topic: "Formwork",
+        q: "_____ are formed by an earth auger mounted on a crane drilling into the ground. Sections of the casing are added as the drilling proceeds.",
+        options: {
+          a: "Bored caissons",
+          b: "Belled caissons",
+          c: "Bored casings",
+          d: "Belled casings"
+        },
+        answer: "a",
+        rationale: "Bored caissons (drilled shafts) are large-diameter deep foundations excavated with crane- or rig-mounted rotary augers."
+      },
+      {
+        id: 101, topic: "Formwork",
+        q: "_____ provide greater load-bearing area at the bottom of the caisson.",
+        options: {
+          a: "Belled caissons",
+          b: "Bored caissons",
+          c: "Pedestal piles",
+          d: "Compressed piles"
+        },
+        answer: "a",
+        rationale: "An under-reaming belling bucket widens the base of a caisson into a bell shape to increase end-bearing footprint on firm soil."
+      },
+      {
+        id: 102, topic: "Formwork",
+        q: "What are the three main insulating concrete form (ICF) systems?",
+        options: {
+          a: "Block, panel, and plank",
+          b: "Unit, panel, and plank",
+          c: "Block, platform, and unit",
+          d: "Platform, plank, and block"
+        },
+        answer: "a",
+        rationale: "ICF wall systems are manufactured as hollow interlocking blocks, larger flat panels, or individual planks connected with ties."
+      },
+      {
+        id: 103, topic: "Formwork",
+        q: "The _____ requires that below-grade ICF wall sections be protected with a termite barrier where termites are known to be a problem.",
+        options: {
+          a: "National Building Code of Canada",
+          b: "Construction Association of Canada",
+          c: "Consumer Protection Association",
+          d: "Real Estate Developers Association"
+        },
+        answer: "a",
+        rationale: "The National Building Code of Canada (NBCC) requires approved termite shields/barriers on below-grade foam insulation in termite regions."
+      },
+      {
+        id: 104, topic: "Formwork",
+        q: "ICF construction can contribute to _____ certification. ICFs do not contain formaldehyde, and their waste is 100% recyclable.",
+        options: {
+          a: "LEED",
+          b: "CORE",
+          c: "OSHA",
+          d: "OHSA"
+        },
+        answer: "a",
+        rationale: "High thermal R-value, air-tightness, and recyclable EPS foam allow ICF buildings to earn LEED green building credits."
+      },
+      {
+        id: 105, topic: "Formwork",
+        q: "Insulating concrete forms (ICFs) are a type of concrete-forming system that consists of a layer of concrete sandwiched between _____ foam forms on each side.",
+        options: {
+          a: "Expanded polystyrene",
+          b: "Rigid mineral wool",
+          c: "Extruded fibreboard",
+          d: "Expanding polyurethane"
+        },
+        answer: "a",
+        rationale: "Stay-in-place ICF forms are moulded from rigid expanded polystyrene (EPS) foam connected by internal plastic or steel webs."
+      },
+      {
+        id: 106, topic: "Formwork",
+        q: "ICF block systems. Block forms resemble _____, although their dimensions may vary from a typical _____.",
+        options: {
+          a: "Concrete masonry units (CMU)",
+          b: "Cement mortar units (CMU)",
+          c: "Concrete forming ties (CFT)",
+          d: "Masonry block units (MBU)"
+        },
+        answer: "a",
+        rationale: "ICF blocks are stacked in a running-bond pattern similar to concrete masonry units (CMUs) before filling with concrete."
+      },
+      {
+        id: 107, topic: "Formwork",
+        q: "_____ support wood or metal ledger boards. Joist hangers or other metal framing connectors are fastened to the ledger boards.",
+        options: {
+          a: "Ledger connectors",
+          b: "Ledger pilasters",
+          c: "Ledger pockets",
+          d: "Recessed ledgers"
+        },
+        answer: "a",
+        rationale: "Embedded steel ledger connector brackets anchor rim ledger boards directly through the ICF foam into the structural concrete core."
+      },
+      {
+        id: 108, topic: "Formwork",
+        q: "Cutouts can be created in insulating concrete forms (ICFs) using an _____.",
+        options: {
+          a: "Electric hot knife",
+          b: "Electric core drill",
+          c: "Electric heat gun",
+          d: "Electric box-cutter"
+        },
+        answer: "a",
+        rationale: "An electric hot knife melts clean, precise openings for utility sleeves and electrical boxes in EPS foam without creating static foam beads."
+      },
+      {
+        id: 109, topic: "Formwork",
+        q: "_____ may be installed along the top edge of insulating concrete forms (ICFs) to prevent upper form edges from spreading.",
+        options: {
+          a: "Cleats",
+          b: "Spreaders",
+          c: "Wire ties",
+          d: "Loop ties"
+        },
+        answer: "a",
+        rationale: "Strapping cleats fastened across the top course hold the upper ICF foam panels to exact wall width during concrete placement."
+      },
+      {
+        id: 110, topic: "Formwork",
+        q: "_____ of insulating concrete forms must be properly supported and braced.",
+        options: {
+          a: "Corners",
+          b: "Edges",
+          c: "Wall ends",
+          d: "Perimeters"
+        },
+        answer: "a",
+        rationale: "ICF corners experience outward hydrostatic pressure from two perpendicular wall runs and must be strongly strapped and braced."
+      },
+      {
+        id: 111, topic: "Formwork",
+        q: "Concrete should be slowly introduced into the ICFs in _____' to _____' lifts.",
+        options: {
+          a: "2' to 4'",
+          b: "1' to 2'",
+          c: "1' to 3' courses",
+          d: "2' to 3' courses"
+        },
+        answer: "a",
+        rationale: "Placing concrete in controlled 2' to 4' lifts around the perimeter prevents excessive fluid pressure from blowing out the foam webs."
+      },
+      {
+        id: 112, topic: "Formwork",
+        q: "Insulating concrete forms are not braced with a system that includes walers. Therefore, there is an increased possibility of _____ occurring in the walls.",
+        options: {
+          a: "Pillowing",
+          b: "Shifting",
+          c: "Deflection",
+          d: "Settlement"
+        },
+        answer: "a",
+        rationale: "Without continuous horizontal walers, over-vibrating or pouring too fast can cause localized bulging ('pillowing') between internal web ties."
+      },
+      {
+        id: 113, topic: "Formwork",
+        q: "Most ICF floor and roof systems require temporary shoring until the concrete has achieved _____.",
+        options: {
+          a: "Design strength",
+          b: "Safety standards",
+          c: "Site inspection",
+          d: "Initial curing"
+        },
+        answer: "a",
+        rationale: "Temporary vertical shoring posts and stringers must remain under ICF floor/roof decks until cylinder tests confirm specified design strength."
+      },
+      {
+        id: 114, topic: "Formwork",
+        q: "A concrete mix design that includes _____ agent will ensure proper flow of the concrete into all areas of the forms.",
+        options: {
+          a: "A plasticizer",
+          b: "A retarding",
+          c: "An accelerating",
+          d: "An air-entraining"
+        },
+        answer: "a",
+        rationale: "A superplasticizer (high-range water reducer) increases slump and flowability around ICF webs without adding strength-weakening water."
+      },
+      {
+        id: 115, topic: "Formwork",
+        q: "Insulating concrete forms (ICFs) for floor and roof decks must be properly shored during concrete placement and must remain in place for the amount of time specified in the _____.",
+        options: {
+          a: "Construction specifications",
+          b: "Construction regulations",
+          c: "National building code",
+          d: "Site safety handbook"
+        },
+        answer: "a",
+        rationale: "Project construction specifications and structural engineer drawings govern minimum shoring duration and concrete strength before strip-out."
+      },
+
+      // ==================== CONCRETE (116 - 215) ====================
+      {
+        id: 116, topic: "Concrete",
+        q: "Concrete hand tools are classified by function, which of the following are the correct classifications?",
+        options: {
+          a: "Placing, finishing, and detailing",
+          b: "Placing, finishing, and consolidating",
+          c: "Finishing, detailing, and safety",
+          d: "Consolidating, safety, and finishing"
+        },
+        answer: "a",
+        rationale: "Concrete hand tools are organized into three functional groups: placing tools, finishing tools, and detailing tools."
+      },
+      {
+        id: 117, topic: "Concrete",
+        q: "Which of the following tools is NOT considered a concrete placing tool?",
+        options: {
+          a: "Stamps",
+          b: "Tampers",
+          c: "Spreaders",
+          d: "Straightedges"
+        },
+        answer: "a",
+        rationale: "Concrete stamps are final architectural detailing tools, whereas spreaders, rakes, shovels, straightedges, and tampers are placing tools."
+      },
+      {
+        id: 118, topic: "Concrete",
+        q: "Which tool is a hand tool consisting of a rectangular piece of metal with straight edges and a concave profile?",
+        options: {
+          a: "Spreader",
+          b: "Straightedge",
+          c: "Hand tamper",
+          d: "Concrete rake"
+        },
+        answer: "a",
+        rationale: "A concrete spreader (come-along) has a solid rectangular metal blade with a slightly concave face for pushing and pulling wet concrete."
+      },
+      {
+        id: 119, topic: "Concrete",
+        q: "Which tool is a hand tool consisting of a flat piece of metal with corrugated teeth on one edge?",
+        options: {
+          a: "Rake",
+          b: "Darby",
+          c: "Tamper",
+          d: "Spreader"
+        },
+        answer: "a",
+        rationale: "A concrete rake features a flat blade on one side and notched/corrugated teeth on the opposite edge to level mix and break clumps."
+      },
+      {
+        id: 120, topic: "Concrete",
+        q: "Which tool is used to screed (strike off) concrete to a smooth surface?",
+        options: {
+          a: "Straightedge",
+          b: "Spreader",
+          c: "Channel float",
+          d: "Long darby"
+        },
+        answer: "a",
+        rationale: "A straightedge (strike-off board) is drawn across screed rails or edge forms with a sawing motion to level fresh concrete to grade."
+      },
+      {
+        id: 121, topic: "Concrete",
+        q: "Which tool is a hand tool with a long handle and a steel grill base used for compacting fresh concrete, forcing coarse aggregate below the surface, and bringing cement paste to the surface for finishing?",
+        options: {
+          a: "Tamper",
+          b: "Hand float",
+          c: "Check rod",
+          d: "Vibrator"
+        },
+        answer: "a",
+        rationale: "A grate tamper (jitterbug) uses a perforated steel grill base to tamp down coarse stones and bring cream to the top."
+      },
+      {
+        id: 122, topic: "Concrete",
+        q: "Which tool is a flat or slightly rounded plate used to smooth the surface of fresh concrete before it is troweled?",
+        options: {
+          a: "Float",
+          b: "Edger",
+          c: "Fresno",
+          d: "Shovel"
+        },
+        answer: "a",
+        rationale: "Floating opens the surface pores, removes screed ridges, and embeds aggregate prior to final steel trowelling."
+      },
+      {
+        id: 123, topic: "Concrete",
+        q: "Which type of float is a float 0.9 m to 3 m (3' to 10') long with a long handle containing an up-and-down knuckle joint mounted in the middle, and is used in the standing position?",
+        options: {
+          a: "Bull float",
+          b: "Darby float",
+          c: "Hand float",
+          d: "Channel float"
+        },
+        answer: "a",
+        rationale: "A bull float uses long extension handles and a pitch-adjusting knuckle bracket so finishers can float wide slabs from off the edge."
+      },
+      {
+        id: 124, topic: "Concrete",
+        q: "Which type of float is a float 0.6 m to 1.2 m (2' to 4') long having 1 to 3 handles, and is normally used in the kneeling position?",
+        options: {
+          a: "Darby float",
+          b: "Bull float",
+          c: "Hand float",
+          d: "Channel float"
+        },
+        answer: "a",
+        rationale: "A darby is a 2- to 4-foot long float used on kneeboards to flatten edges and hard-to-reach areas immediately after screeding."
+      },
+      {
+        id: 125, topic: "Concrete",
+        q: "_____ is the process of levelling fresh concrete by moving a straightedge back and forth across the concrete.",
+        options: {
+          a: "Striking off",
+          b: "Trowelling",
+          c: "Darbying",
+          d: "Floating"
+        },
+        answer: "a",
+        rationale: "Striking off (screeding) shears off excess concrete above the form tops using a back-and-forth sawing motion."
+      },
+      {
+        id: 126, topic: "Concrete",
+        q: "Wood floats should be used on _____ concrete.",
+        options: {
+          a: "Non-air-entrained",
+          b: "Air-entrained",
+          c: "Stamped decorative",
+          d: "Porous pervious"
+        },
+        answer: "a",
+        rationale: "Wood floats work well on non-air-entrained concrete, whereas magnesium floats are used on sticky air-entrained mixes."
+      },
+      {
+        id: 127, topic: "Concrete",
+        q: "A _____ is a hand tool with a broad, flat blade used to smooth, finish, and help compact concrete.",
+        options: {
+          a: "Trowel",
+          b: "Tamper",
+          c: "Channel",
+          d: "Straightedge"
+        },
+        answer: "a",
+        rationale: "Steel finishing trowels densify and burnish the top mortar paste into a hard, smooth wearing surface."
+      },
+      {
+        id: 128, topic: "Concrete",
+        q: "A _____ is a large trowel (up to 1.2 m [4'] long) that is used on flat surfaces after a bull float.",
+        options: {
+          a: "Fresno trowel",
+          b: "Darby float",
+          c: "Round-ended trowel",
+          d: "Square-ended trowel"
+        },
+        answer: "a",
+        rationale: "A Fresno is a long-handled wide steel finishing trowel used on large exterior slabs after bull floating."
+      },
+      {
+        id: 129, topic: "Concrete",
+        q: "Hand tools should be cleaned daily by thoroughly spraying with _____ and scrubbing with a _____.",
+        options: {
+          a: "Water / stiff-bristled brush",
+          b: "Soap / soft-bristled brush",
+          c: "Water / fine steel wool pad",
+          d: "Water / cellulose sponge"
+        },
+        answer: "a",
+        rationale: "Washing concrete tools immediately with water and a stiff-bristled brush removes cement paste before it hardens."
+      },
+      {
+        id: 130, topic: "Concrete",
+        q: "Concrete tools should be inspected _____.",
+        options: {
+          a: "Before and after use",
+          b: "Before shift begins",
+          c: "Before finishing starts",
+          d: "Before end of shift"
+        },
+        answer: "a",
+        rationale: "Inspecting tools both before and after every use catches worn blades, loose handles, or dried concrete buildup."
+      },
+      {
+        id: 131, topic: "Concrete",
+        q: "What tool is used to compact concrete next to forms where trowels are less effective?",
+        options: {
+          a: "Edger",
+          b: "Tamper",
+          c: "Fresno",
+          d: "Groover"
+        },
+        answer: "a",
+        rationale: "An edger runs along the inside of the edge form to compact concrete at the perimeter and form a chip-resistant rounded edge."
+      },
+      {
+        id: 132, topic: "Concrete",
+        q: "_____ are used to produce a radius along the edge of a concrete slab.",
+        options: {
+          a: "Edgers",
+          b: "Groovers",
+          c: "Hand floats",
+          d: "Square trowels"
+        },
+        answer: "a",
+        rationale: "Edgers feature a curved lip that rounds off sharp slab corners so they do not spall under traffic or form stripping."
+      },
+      {
+        id: 133, topic: "Concrete",
+        q: "A _____ is a hand tool containing a flat face with a projecting rib used to form control joints or grooves in a slab before it hardens.",
+        options: {
+          a: "Groover",
+          b: "Fresno",
+          c: "Check rod",
+          d: "Concrete saw"
+        },
+        answer: "a",
+        rationale: "A hand groover (jointer) presses a V-shaped fin into plastic concrete to form clean contraction control joints."
+      },
+      {
+        id: 134, topic: "Concrete",
+        q: "_____ can be used as a guide to ensure straightness when setting forms for concrete placement.",
+        options: {
+          a: "Nylon line",
+          b: "Wire rope",
+          c: "Chalk line",
+          d: "Plumb-bob"
+        },
+        answer: "a",
+        rationale: "A tightly stretched braided or twisted nylon mason's line provides a durable, moisture-resistant straight alignment guide."
+      },
+      {
+        id: 135, topic: "Concrete",
+        q: "Which of the following includes all concrete detailing tools?",
+        options: {
+          a: "Finishing brooms, concrete stamps, safety rollers",
+          b: "Safety rollers, finishing brooms, edgers",
+          c: "Edgers, finishing brooms, concrete stamps",
+          d: "Groovers, edgers, finishing brooms"
+        },
+        answer: "a",
+        rationale: "Finishing brooms, concrete stamps, and safety (exposed-aggregate/texture) rollers are classified as concrete detailing tools."
+      },
+      {
+        id: 136, topic: "Concrete",
+        q: "Which concrete detailing tools are used to produce a rough and skid-resistant texture on concrete surfaces? These tools are used on walkways, wheelchair ramps, and boat ramps.",
+        options: {
+          a: "Safety rollers",
+          b: "Concrete stamps",
+          c: "Finishing brooms",
+          d: "Stiff brushes"
+        },
+        answer: "a",
+        rationale: "Grooved safety rollers imprint deep, uniform traction ribs into steep ramps, walkways, and boat launches."
+      },
+      {
+        id: 137, topic: "Concrete",
+        q: "A _____ is a detailing tool consisting of a moulded pattern that provides a finished texture to concrete.",
+        options: {
+          a: "Concrete stamp",
+          b: "Safety roller",
+          c: "Check rod",
+          d: "Tamper"
+        },
+        answer: "a",
+        rationale: "Polyurethane concrete stamps press slate, cobblestone, brick, or wood patterns into freshly floated slabs."
+      },
+      {
+        id: 138, topic: "Concrete",
+        q: "A _____ is a detailing tool used to produce a brushed surface on concrete.",
+        options: {
+          a: "Finishing broom",
+          b: "Safety roller",
+          c: "Soft brush",
+          d: "Long darby"
+        },
+        answer: "a",
+        rationale: "Drawing a concrete finishing broom lightly across a floated slab creates fine slip-resistant striations."
+      },
+      {
+        id: 139, topic: "Concrete",
+        q: "_____ allow the worker to move around on a wet slab without sinking in by distributing weight over a large area.",
+        options: {
+          a: "Knee boards",
+          b: "Plywood pads",
+          c: "Plank boards",
+          d: "Concrete stamps"
+        },
+        answer: "a",
+        rationale: "Bevelled wooden or foam-padded knee boards spread a finisher's weight evenly so they can reach the middle of a slab."
+      },
+      {
+        id: 140, topic: "Concrete",
+        q: "Which tool is used to remove concrete bleedwater or rainwater from a concrete surface?",
+        options: {
+          a: "Floor squeegee",
+          b: "Floor scraper",
+          c: "Channel float",
+          d: "Soft broom"
+        },
+        answer: "a",
+        rationale: "A rubber floor squeegee (or garden hose dragged across the surface) removes standing bleedwater without tearing the paste."
+      },
+      {
+        id: 141, topic: "Concrete",
+        q: "What term is used to describe water that rises to the surface of fresh concrete?",
+        options: {
+          a: "Bleedwater",
+          b: "Hydration",
+          c: "Slump water",
+          d: "Laitance"
+        },
+        answer: "a",
+        rationale: "Bleedwater appears at the surface as heavy aggregate and cement particles settle downward in fresh plastic concrete."
+      },
+      {
+        id: 142, topic: "Concrete",
+        q: "_____ tools, such as tape measures, string lines, chalk lines, and levels, must be in good operating condition.",
+        options: {
+          a: "Layout tools",
+          b: "Surveying tools",
+          c: "Squaring tools",
+          d: "Dimension tools"
+        },
+        answer: "a",
+        rationale: "Accurate layout tools ensure formwork lines, elevations, and control joints match the project drawings."
+      },
+      {
+        id: 143, topic: "Concrete",
+        q: "Concrete _____ tools, such as floats, trowels, and groovers must be properly maintained to provide high-quality finishes on concrete.",
+        options: {
+          a: "Finishing",
+          b: "Detailing",
+          c: "Placement",
+          d: "Consolidation"
+        },
+        answer: "a",
+        rationale: "Floats, trowels, edgers, and groovers are concrete finishing tools that must be kept clean and nick-free."
+      },
+      {
+        id: 144, topic: "Concrete",
+        q: "Concrete _____ tools are often the last tools used on concrete. Therefore, these tools must be properly maintained to provide a high-quality finished surface.",
+        options: {
+          a: "Detailing",
+          b: "Finishing",
+          c: "Placement",
+          d: "Consolidation"
+        },
+        answer: "a",
+        rationale: "Detailing tools (brooms, stamps, rollers) apply the final visible surface texture at the end of finishing."
+      },
+      {
+        id: 145, topic: "Concrete",
+        q: "Concrete _____ is the transfer of concrete from a concrete truck or other transporting means into the forms.",
+        options: {
+          a: "Placement",
+          b: "Consolidation",
+          c: "Hydration",
+          d: "Pouring"
+        },
+        answer: "a",
+        rationale: "Concrete placement is the controlled conveying and depositing of fresh mix from the delivery unit into its final form position."
+      },
+      {
+        id: 146, topic: "Concrete",
+        q: "Wall forms receiving concrete should have a final check for accurate dimensions as well as proper _____.",
+        options: {
+          a: "Bracing",
+          b: "Alignment",
+          c: "Mix slump",
+          d: "Crew size"
+        },
+        answer: "a",
+        rationale: "Verifying form dimensions, ties, and bracing immediately before placement prevents blowouts and out-of-plumb walls."
+      },
+      {
+        id: 147, topic: "Concrete",
+        q: "Concrete must be placed properly to prevent segregation. Segregation results in loss of _____ of hardened concrete.",
+        options: {
+          a: "Strength",
+          b: "Paste",
+          c: "Aggregate",
+          d: "Flexibility"
+        },
+        answer: "a",
+        rationale: "When coarse aggregate separates from cement paste (segregation), honeycombing and severe strength loss occur."
+      },
+      {
+        id: 148, topic: "Concrete",
+        q: "A delay in placing concrete may result in _____ loss, thus affecting the consistency and workability of the concrete.",
+        options: {
+          a: "Slump",
+          b: "Mortar",
+          c: "Strength",
+          d: "Aggregate"
+        },
+        answer: "a",
+        rationale: "Evaporation and early hydration during delays stiffen the mix, causing slump loss and reduced workability."
+      },
+      {
+        id: 149, topic: "Concrete",
+        q: "_____ should be avoided when transferring concrete from a truck to chutes, buckets, and buggies.",
+        options: {
+          a: "Segregation",
+          b: "Separation",
+          c: "Consolidation",
+          d: "Honeycombing"
+        },
+        answer: "a",
+        rationale: "Every transfer point (chute, hopper, bucket, buggy) must drop concrete vertically into the centre to prevent aggregate segregation."
+      },
+      {
+        id: 150, topic: "Concrete",
+        q: "The _____ should be well compacted and graded to its proper elevation when placing concrete slabs directly over a subgrade.",
+        options: {
+          a: "Subgrade",
+          b: "Granular",
+          c: "Aggregate",
+          d: "Fill sand"
+        },
+        answer: "a",
+        rationale: "A uniformly compacted and graded subgrade prevents slab settlement and ensures consistent concrete thickness."
+      },
+      {
+        id: 151, topic: "Concrete",
+        q: "Which of the following lists the equipment most commonly used for transferring and placing concrete?",
+        options: {
+          a: "Chutes, buckets, and manual or motorized buggies",
+          b: "Concrete pumps, manual or motorized buggies, and chutes",
+          c: "Buckets, concrete pumps, and manual or motorized buggies",
+          d: "Chutes, crane buckets, and concrete boom pumps"
+        },
+        answer: "a",
+        rationale: "Chutes, crane buckets, and manual or motorized concrete buggies are standard site transfer equipment for placing concrete."
+      },
+      {
+        id: 152, topic: "Concrete",
+        q: "The subgrade is dampened to a depth of _____\" to _____\" to prevent rapid loss of water from freshly placed concrete.",
+        options: {
+          a: '4" to 6"',
+          b: '2" to 4"',
+          c: '6" to 8" depth',
+          d: '8" to 10" depth'
+        },
+        answer: "a",
+        rationale: "Dampening the subgrade 4 to 6 inches deep (with no standing puddles) stops dry soil from sucking mix water out of the slab bottom."
+      },
+      {
+        id: 153, topic: "Concrete",
+        q: "When placing concrete on rock or existing concrete, the surface of the rock must be _____, _____, and _____.",
+        options: {
+          a: "Clean, rough, and damp",
+          b: "Rough, damp, and graded",
+          c: "Graded, smooth, and damp",
+          d: "Clean, smooth, and soaked"
+        },
+        answer: "a",
+        rationale: "A clean, roughened, saturated-surface-dry (damp) rock or concrete substrate ensures strong mechanical and chemical bond."
+      },
+      {
+        id: 154, topic: "Concrete",
+        q: "_____ are used to place concrete directly from trucks into the forms if the truck can be maneuvered close enough to the location.",
+        options: {
+          a: "Chutes",
+          b: "Buckets",
+          c: "Concrete pumps",
+          d: "Power buggies"
+        },
+        answer: "a",
+        rationale: "Attached discharge chutes allow direct placement from the ready-mix truck when grade and access permit."
+      },
+      {
+        id: 155, topic: "Concrete",
+        q: "_____ are one of the more efficient and flexible methods of moving concrete on the job.",
+        options: {
+          a: "Buckets",
+          b: "Chutes",
+          c: "Concrete pumps",
+          d: "Manual buggies"
+        },
+        answer: "a",
+        rationale: "Crane-handled concrete buckets can place concrete accurately at any elevation or location within crane reach."
+      },
+      {
+        id: 156, topic: "Concrete",
+        q: "What is the recommended maximum delivery distance for manual buggies?",
+        options: {
+          a: "200'",
+          b: "150'",
+          c: "50' haul",
+          d: "100' haul"
+        },
+        answer: "a",
+        rationale: "Push-type manual concrete buggies are practical and economical up to a maximum haul distance of about 200 feet."
+      },
+      {
+        id: 157, topic: "Concrete",
+        q: "What is the recommended maximum delivery distance for motorized buggies?",
+        options: {
+          a: "1000'",
+          b: "500'",
+          c: "1500' haul",
+          d: "2000' haul"
+        },
+        answer: "a",
+        rationale: "Ride-on or walk-behind motorized power buggies efficiently transport concrete up to roughly 1,000 feet."
+      },
+      {
+        id: 158, topic: "Concrete",
+        q: "Which procedure is widely used for placing concrete for highway decks, foundations, low-rise buildings, and lower levels of tall structures?",
+        options: {
+          a: "Concrete pumps",
+          b: "Crane buckets",
+          c: "Truck chutes",
+          d: "Power buggies"
+        },
+        answer: "a",
+        rationale: "Boom and line concrete pumps deliver continuous high-volume placement across bridge decks, slabs, and multi-level walls."
+      },
+      {
+        id: 159, topic: "Concrete",
+        q: "An effective range for pumping concrete horizontally is _____' to _____'.",
+        options: {
+          a: "300' to 1000'",
+          b: "250' to 750'",
+          c: "200' to 500' reach",
+          d: "400' to 1200' reach"
+        },
+        answer: "a",
+        rationale: "Standard trailer and boom concrete pumps effectively move concrete horizontally between 300 and 1,000 feet."
+      },
+      {
+        id: 160, topic: "Concrete",
+        q: "An effective range for pumping concrete vertically is _____' to _____'.",
+        options: {
+          a: "100' to 300'",
+          b: "125' to 350'",
+          c: "150' to 400' lift",
+          d: "200' to 500' lift"
+        },
+        answer: "a",
+        rationale: "Typical vertical pumping range is 100 to 300 feet (higher with specialized high-pressure multi-stage pumps)."
+      },
+      {
+        id: 161, topic: "Concrete",
+        q: "A _____ is a porous void in hardened concrete that consists primarily of coarse aggregate and open voids with little or no mortar.",
+        options: {
+          a: "Honeycomb",
+          b: "Rock pocket",
+          c: "Segregation",
+          d: "Stratification"
+        },
+        answer: "a",
+        rationale: "Honeycombing appears as rough, stony voids where mortar failed to coat and fill spaces around coarse aggregate."
+      },
+      {
+        id: 162, topic: "Concrete",
+        q: "A _____ is a void left in concrete due to mortar not effectively filling the spaces among coarse aggregate.",
+        options: {
+          a: "Honeycomb",
+          b: "Rock pocket",
+          c: "Segregation",
+          d: "Stratification"
+        },
+        answer: "a",
+        rationale: "Incomplete consolidation or mortar loss leaves honeycomb voids between coarse aggregate particles."
+      },
+      {
+        id: 163, topic: "Concrete",
+        q: "_____ is a finishing procedure that levels ridges left by screeding and fills small hollows in the surface of the concrete.",
+        options: {
+          a: "Floating",
+          b: "Brooming",
+          c: "Troweling",
+          d: "Tamping"
+        },
+        answer: "a",
+        rationale: "Bull floating or darbying immediately after screeding knocks down screed ridges and fills minor surface hollows."
+      },
+      {
+        id: 164, topic: "Concrete",
+        q: "_____ vibrator is a vibrator that generates and transmits vibration waves from the exterior to the interior of the concrete.",
+        options: {
+          a: "External",
+          b: "Internal",
+          c: "Immersion",
+          d: "Pencil"
+        },
+        answer: "a",
+        rationale: "External form vibrators clamp onto the outside of formwork and transmit vibration through the form face into congested concrete."
+      },
+      {
+        id: 165, topic: "Concrete",
+        q: "Internal vibrators are used to consolidate larger masses of concrete. The vibrator is immersed vertically into the concrete at _____\" to _____\" intervals.",
+        options: {
+          a: '18" to 30"',
+          b: '12" to 24"',
+          c: '6" to 12" spacing',
+          d: '24" to 36" spacing'
+        },
+        answer: "a",
+        rationale: "Inserting an immersion vibrator vertically every 18 to 30 inches ensures overlapping radii of action with no unvibrated gaps."
+      },
+      {
+        id: 166, topic: "Concrete",
+        q: "Internal vibrators are used to consolidate larger masses of concrete. The vibrator is immersed vertically into the concrete for _____ seconds to _____ seconds.",
+        options: {
+          a: "5 to 15 seconds",
+          b: "3 to 5 seconds",
+          c: "10 to 20 seconds hold",
+          d: "20 to 30 seconds hold"
+        },
+        answer: "a",
+        rationale: "Holding an internal vibrator in each insertion point for 5 to 15 seconds expels trapped air without over-vibrating."
+      },
+      {
+        id: 167, topic: "Concrete",
+        q: "For structures up to _____\" thick, the form vibrators are attached to one side of the wall formwork.",
+        options: {
+          a: '8"',
+          b: '6"',
+          c: '4" wall thickness',
+          d: '10" wall thickness'
+        },
+        answer: "a",
+        rationale: "For thin walls up to 8 inches thick, external form vibrators mounted on one face transmit energy across the full thickness."
+      },
+      {
+        id: 168, topic: "Concrete",
+        q: "For structures thicker than _____\", form vibrators should be used at staggered positions on both sides of the formwork.",
+        options: {
+          a: '8"',
+          b: '6"',
+          c: '10" wall thickness',
+          d: '12" wall thickness'
+        },
+        answer: "a",
+        rationale: "Walls thicker than 8 inches require staggered external vibrators on both opposing faces to consolidate the core evenly."
+      },
+      {
+        id: 169, topic: "Concrete",
+        q: "_____ is the process of vibrating concrete after the concrete has been placed and initially consolidated but before the initial setting of concrete.",
+        options: {
+          a: "Revibration",
+          b: "Overvibration",
+          c: "Stratification",
+          d: "Undervibration"
+        },
+        answer: "a",
+        rationale: "Controlled revibration while concrete is still plastic closes settlement cracks and improves bond to reinforcement."
+      },
+      {
+        id: 170, topic: "Concrete",
+        q: "_____ is the excessive use of consolidation equipment during placement of fresh concrete.",
+        options: {
+          a: "Overvibration",
+          b: "Revibration",
+          c: "Stratification",
+          d: "Undervibration"
+        },
+        answer: "a",
+        rationale: "Overvibration drives heavy aggregate downward and forces water and fines to the top, weakening the concrete."
+      },
+      {
+        id: 171, topic: "Concrete",
+        q: "_____ is the separation of concrete ingredients into separate horizontal layers, with the lighter ingredients close to the top.",
+        options: {
+          a: "Stratification",
+          b: "Segregation",
+          c: "Overvibration",
+          d: "Undervibration"
+        },
+        answer: "a",
+        rationale: "Stratification occurs when overvibration or overly wet mixes separate into horizontal layers of stone, mortar, and water."
+      },
+      {
+        id: 172, topic: "Concrete",
+        q: "_____ is the lack of complete consolidation during placement of fresh concrete.",
+        options: {
+          a: "Undervibration",
+          b: "Overvibration",
+          c: "Revibration",
+          d: "Stratification"
+        },
+        answer: "a",
+        rationale: "Undervibration leaves entrapped air pockets and honeycomb voids that reduce structural strength and durability."
+      },
+      {
+        id: 173, topic: "Concrete",
+        q: "When placing concrete into wall forms, where should you begin to place the concrete?",
+        options: {
+          a: "Begin at the ends of the forms and progress toward the center",
+          b: "Begin in the center and progress toward the ends of the forms",
+          c: "Fill all four corners first before placing along the straight walls",
+          d: "Start at the point closest to the ready-mix truck discharge chute"
+        },
+        answer: "a",
+        rationale: "Placing from the ends or corners toward the centre prevents water and laitance from being trapped in form corners."
+      },
+      {
+        id: 174, topic: "Concrete",
+        q: "Concrete in wall forms should always be placed in level courses; what is the recommended thickness?",
+        options: {
+          a: '12" to 20"',
+          b: '10" to 16"',
+          c: '6" to 10" lifts',
+          d: '16" to 24" lifts'
+        },
+        answer: "a",
+        rationale: "Placing horizontal lifts 12 to 20 inches thick allows an immersion vibrator to consolidate each layer into the previous one."
+      },
+      {
+        id: 175, topic: "Concrete",
+        q: "Which tool is often used to consolidate concrete in small and low forms?",
+        options: {
+          a: "A spading tool",
+          b: "A framing hammer",
+          c: "Immersion vibrator",
+          d: "External vibrator"
+        },
+        answer: "a",
+        rationale: "A flat spading tool worked up and down along the form face releases trapped air bubbles in shallow or small forms."
+      },
+      {
+        id: 176, topic: "Concrete",
+        q: "Which tool is used to consolidate concrete being placed on heavy construction projects?",
+        options: {
+          a: "Immersion vibrator",
+          b: "External vibrator",
+          c: "Hand spading tool",
+          d: "Rubber mallet"
+        },
+        answer: "a",
+        rationale: "High-frequency internal immersion (pencil) vibrators rapidly consolidate deep, heavily reinforced structural concrete."
+      },
+      {
+        id: 177, topic: "Concrete",
+        q: "When placing concrete into wall forms, it is important to begin at the ends and work towards the center. Why?",
+        options: {
+          a: "To prevent water from being trapped in the corners",
+          b: "To prevent lateral bulging of the middle forms",
+          c: "To eliminate the need for internal vibration",
+          d: "To keep coarse aggregate from settling down"
+        },
+        answer: "a",
+        rationale: "Working from the ends toward the centre pushes bleedwater and excess paste away from corners where it cannot escape."
+      },
+      {
+        id: 178, topic: "Concrete",
+        q: "After a course/lift of concrete is placed into the wall forms, when should it be consolidated with the previous course/lift?",
+        options: {
+          a: "Immediately",
+          b: "Within 30 minutes",
+          c: "Once initial set begins",
+          d: "After hydration finishes"
+        },
+        answer: "a",
+        rationale: "Each lift must be vibrated immediately while the underlying lift is still plastic so the two layers knit together monolithically."
+      },
+      {
+        id: 179, topic: "Concrete",
+        q: "When using an immersion vibrator for consolidating concrete inside forms, in what position should the vibrator be held?",
+        options: {
+          a: "Vertically",
+          b: "Horizontally",
+          c: "At a 45-degree angle",
+          d: "Flat along the rebar"
+        },
+        answer: "a",
+        rationale: "Holding the vibrator head vertically ensures uniform radial consolidation and avoids dragging concrete sideways."
+      },
+      {
+        id: 180, topic: "Concrete",
+        q: "How long should the vibrator be immersed at regular intervals into the course/lift of concrete being placed into forms?",
+        options: {
+          a: "5 to 15 seconds",
+          b: "3 to 5 seconds",
+          c: "1 to 3 seconds max",
+          d: "15 to 30 seconds max"
+        },
+        answer: "a",
+        rationale: "Five to fifteen seconds per insertion (until air bubbles stop rising and the surface glistens) achieves full consolidation."
+      },
+      {
+        id: 181, topic: "Concrete",
+        q: "What should the free-fall distance of concrete that is being placed into wall forms be limited to?",
+        options: {
+          a: "4 to 6 feet",
+          b: "2 to 4 feet",
+          c: "6 to 8 feet maximum",
+          d: "8 to 10 feet maximum"
+        },
+        answer: "a",
+        rationale: "Limiting free fall to 4 to 6 feet (or using drop chutes/tremies) prevents coarse aggregate from bouncing off rebar and segregating."
+      },
+      {
+        id: 182, topic: "Concrete",
+        q: "Concrete in a plastic state normally exerts a pressure of _____ psf at a placement rate of 1 foot per hour.",
+        options: {
+          a: "150 psf",
+          b: "125 psf",
+          c: "175 psf lateral load",
+          d: "200 psf lateral load"
+        },
+        answer: "a",
+        rationale: "Normal-weight plastic concrete weighs approximately 150 lb per cubic foot, exerting 150 psf of lateral fluid pressure per foot of depth."
+      },
+      {
+        id: 183, topic: "Concrete",
+        q: "Concrete must be removed from the ready-mix truck or other transport equipment and placed in concrete forms _____ after arrival at the job site.",
+        options: {
+          a: "As soon as possible",
+          b: "Within two hours",
+          c: "Within 90 minutes max",
+          d: "After adding site water"
+        },
+        answer: "a",
+        rationale: "Prompt discharge upon arrival preserves designed slump, air content, and workability before hydration stiffens the mix."
+      },
+      {
+        id: 184, topic: "Concrete",
+        q: "_____ loss affects the consistency, flowability, workability, and durability of the concrete.",
+        options: {
+          a: "Slump",
+          b: "Moisture",
+          c: "Air content",
+          d: "Aggregate"
+        },
+        answer: "a",
+        rationale: "Slump loss stiffens the concrete mixture, reducing flowability around reinforcement and making consolidation difficult."
+      },
+      {
+        id: 185, topic: "Concrete",
+        q: "Where should concrete placement begin when placing concrete into slab forms?",
+        options: {
+          a: "Along one edge of the forms and work towards the middle in long strips",
+          b: "In the middle working towards both sides in short strips",
+          c: "From top to bottom in isolated conical piles",
+          d: "Directly beside the truck chute working left to right"
+        },
+        answer: "a",
+        rationale: "Placing in continuous strips starting along one perimeter edge maintains a clean working face and prevents cold joints."
+      },
+      {
+        id: 186, topic: "Concrete",
+        q: "_____ procedures include raking and spreading, consolidating, jitterbugging, screeding, floating, troweling, and edging.",
+        options: {
+          a: "Finishing",
+          b: "Placement",
+          c: "Form setting",
+          d: "Moist curing"
+        },
+        answer: "a",
+        rationale: "These sequential flatwork operations bring the freshly deposited slab to its specified grade, flatness, and surface texture."
+      },
+      {
+        id: 187, topic: "Concrete",
+        q: "What are the 2 tools used to move concrete in front of the screed to level and distribute concrete close to grade?",
+        options: {
+          a: "Rakes and spreaders",
+          b: "Shovels and rakes",
+          c: "Straightedge and shovels",
+          d: "Spreaders and wheelbarrows"
+        },
+        answer: "a",
+        rationale: "Concrete rakes and solid-blade spreaders (come-alongs) distribute concrete evenly just above finish grade ahead of the screed."
+      },
+      {
+        id: 188, topic: "Concrete",
+        q: "After finishing, concrete must be _____ to protect and strengthen the concrete.",
+        options: {
+          a: "Cured",
+          b: "Sealed",
+          c: "Textured",
+          d: "Vibratory tamped"
+        },
+        answer: "a",
+        rationale: "Curing retains moisture and favourable temperatures so cement hydration continues and the concrete reaches full strength."
+      },
+      {
+        id: 189, topic: "Concrete",
+        q: "_____ is a levelling process of striking off a concrete surface using guides and a straightedge or a vibratory truss screed.",
+        options: {
+          a: "Screeding",
+          b: "Floating",
+          c: "Spreading",
+          d: "Hand raking"
+        },
+        answer: "a",
+        rationale: "Screeding strikes off the slab surface to exact design elevation using form rails, pipe guides, or a vibratory truss screed."
+      },
+      {
+        id: 190, topic: "Concrete",
+        q: "_____ is a finishing procedure that levels ridges left by screeding and fills small hollows in the surface of the concrete.",
+        options: {
+          a: "Floating",
+          b: "Raking",
+          c: "Strike off",
+          d: "Consolidating"
+        },
+        answer: "a",
+        rationale: "Bull floating or darbying smooths screed marks and embeds aggregate immediately after strike-off."
+      },
+      {
+        id: 191, topic: "Concrete",
+        q: "_____ floating is performed with a flat or slightly rounded blade attached to a short handle.",
+        options: {
+          a: "Manual",
+          b: "Power",
+          c: "Darby",
+          d: "Bull"
+        },
+        answer: "a",
+        rationale: "Manual hand floating uses a short-handled magnesium or wood float to smooth localized areas and edges."
+      },
+      {
+        id: 192, topic: "Concrete",
+        q: "The raking and spreading processes should leave approximately _____ mm (_____\") of excess concrete ahead of screeding so material is available for levelling the surface.",
+        options: {
+          a: '1"',
+          b: '2"',
+          c: '1/4" roll head',
+          d: '1/2" roll head'
+        },
+        answer: "a",
+        rationale: "Leaving roughly 1 inch (25 mm) of surplus concrete ahead of the screed ensures low spots are filled during strike-off."
+      },
+      {
+        id: 193, topic: "Concrete",
+        q: "The concrete surface is screeded by moving the straightedge back and forth with a _____ motion across the top of screed rails.",
+        options: {
+          a: "Saw-like",
+          b: "Swinging",
+          c: "Upward lift",
+          d: "Downward chop"
+        },
+        answer: "a",
+        rationale: "A back-and-forth saw-like motion shears off excess concrete cleanly without tearing the surface."
+      },
+      {
+        id: 194, topic: "Concrete",
+        q: "Finish _____ helps compact, compress, and harden the concrete surface, making it smooth and durable.",
+        options: {
+          a: "Troweling",
+          b: "Floating",
+          c: "Texturing",
+          d: "Edging"
+        },
+        answer: "a",
+        rationale: "Steel trowelling after floating densifies the surface mortar paste into a hard, wear-resistant finish."
+      },
+      {
+        id: 195, topic: "Concrete",
+        q: "_____ are effective in hard-to-access areas, around pop ups, and on small slabs, and to prepare the surface for finish troweling or brooming.",
+        options: {
+          a: "Hand floats",
+          b: "Bull floats",
+          c: "Darby floats",
+          d: "Power trowels"
+        },
+        answer: "a",
+        rationale: "Compact hand floats manoeuvre easily around plumbing pipe stub-ups, columns, and tight slab corners."
+      },
+      {
+        id: 196, topic: "Concrete",
+        q: "Concrete is ready for power floating when a footprint makes an indentation of _____ mm (_____\") or less in the concrete.",
+        options: {
+          a: '3 mm (1/8")',
+          b: '6 mm (1/4")',
+          c: '13 mm (1/2") depth',
+          d: '25 mm (1") depth'
+        },
+        answer: "a",
+        rationale: "Waiting until a worker's boot leaves no more than a 3 mm (1/8 inch) indentation ensures the slab can support a power trowel."
+      },
+      {
+        id: 197, topic: "Concrete",
+        q: "Do not trowel concrete that contains more than _____% entrained air.",
+        options: {
+          a: "3%",
+          b: "5%",
+          c: "7% air content",
+          d: "9% air content"
+        },
+        answer: "a",
+        rationale: "Hard steel trowelling concrete with more than 3% entrained air seals the surface prematurely and traps air/bleedwater underneath."
+      },
+      {
+        id: 198, topic: "Concrete",
+        q: "Hard troweling of air-entrained concrete may cause which of the following?",
+        options: {
+          a: "Scaling, delamination, decreased freeze/thaw resistance",
+          b: "Honeycombing, stratification, scaling, increased freeze/thaw resistance",
+          c: "Hydration, delamination, scaling, segregation",
+          d: "Surface defects, discoloration, honeycombing"
+        },
+        answer: "a",
+        rationale: "Trowelling air-entrained exterior concrete creates a dense surface crust over trapped moisture/air, leading to blistering, delamination, and scaling."
+      },
+      {
+        id: 199, topic: "Concrete",
+        q: "A _____ is a large trowel that is made of aluminum or steel and typically has a 127 mm (5\") wide blade and is 0.6 m to 1.2 m (2' to 4') long.",
+        options: {
+          a: "Fresno trowel",
+          b: "Margin trowel",
+          c: "Bull float",
+          d: "Hand darby"
+        },
+        answer: "a",
+        rationale: "A Fresno trowel features a 5-inch wide steel or aluminum blade (2' to 4' long) attached to a swivel bracket and extension handle."
+      },
+      {
+        id: 200, topic: "Concrete",
+        q: "_____ is the process of maintaining proper concrete moisture content and concrete temperature long enough to allow hydration of concrete to occur.",
+        options: {
+          a: "Concrete curing",
+          b: "Concrete sealing",
+          c: "Concrete testing",
+          d: "Concrete slump"
+        },
+        answer: "a",
+        rationale: "Curing controls moisture loss and temperature so cement hydration proceeds continuously to develop strength and durability."
+      },
+      {
+        id: 201, topic: "Concrete",
+        q: "_____ is a chemical reaction between cement and water that bonds molecules and results in hardening of the concrete mixture.",
+        options: {
+          a: "Hydration",
+          b: "Curing",
+          c: "Consolidation",
+          d: "Stratification"
+        },
+        answer: "a",
+        rationale: "Hydration is the chemical reaction between Portland cement and water that forms crystalline bonds and hardens concrete."
+      },
+      {
+        id: 202, topic: "Concrete",
+        q: "Proper _____ protects concrete from rapid evaporation of moisture necessary to produce a lasting, quality finish.",
+        options: {
+          a: "Curing",
+          b: "Sealing",
+          c: "Testing",
+          d: "Hydration"
+        },
+        answer: "a",
+        rationale: "Prompt curing prevents early surface drying, plastic shrinkage cracking, and dusty, weak wearing surfaces."
+      },
+      {
+        id: 203, topic: "Concrete",
+        q: "How long must concrete be cured for, if the concrete is to be exposed to de-icers and freeze/thaw cycles?",
+        options: {
+          a: "7 days",
+          b: "3 days",
+          c: "14 days minimum",
+          d: "28 days minimum"
+        },
+        answer: "a",
+        rationale: "Exterior concrete exposed to freeze-thaw cycles and de-icing salts requires at least 7 days of continuous moist curing."
+      },
+      {
+        id: 204, topic: "Concrete",
+        q: "Which concrete curing with water method is the following statement describing: a curing process that uses specially treated, coarsely woven jute, hemp, or flax to hold moisture in concrete?",
+        options: {
+          a: "Wet burlap curing",
+          b: "Ponding water",
+          c: "Sponging method",
+          d: "Liquid membrane"
+        },
+        answer: "a",
+        rationale: "Wet burlap blankets made of jute, hemp, or flax retain water continuously against the slab surface during curing."
+      },
+      {
+        id: 205, topic: "Concrete",
+        q: "Which concrete curing with water method is the following statement describing: a curing process that produces a steady, fine spray of water to increase hydration and assist proper curing?",
+        options: {
+          a: "Spraying",
+          b: "Fogging",
+          c: "Ponding",
+          d: "Burlap"
+        },
+        answer: "a",
+        rationale: "Continuous water spraying keeps finished concrete surfaces uniformly wet without alternate wetting and drying cycles."
+      },
+      {
+        id: 206, topic: "Concrete",
+        q: "Which concrete curing with water method is the following statement describing: a curing process similar to spraying but produces a mist-like spray of water to increase hydration and assist proper curing?",
+        options: {
+          a: "Fogging",
+          b: "Misting",
+          c: "Sponging",
+          d: "Membrane"
+        },
+        answer: "a",
+        rationale: "Fogging uses specialized nozzles to create a fine water mist that raises ambient humidity and prevents evaporation before final set."
+      },
+      {
+        id: 207, topic: "Concrete",
+        q: "Which concrete curing with water method is the following statement describing: the use of water to cover concrete during the curing process?",
+        options: {
+          a: "Ponding",
+          b: "Soaking",
+          c: "Spraying",
+          d: "Burlap"
+        },
+        answer: "a",
+        rationale: "Ponding uses earth or sand dikes around a flat slab perimeter to hold a shallow blanket of water across the surface."
+      },
+      {
+        id: 208, topic: "Concrete",
+        q: "Liquid membrane compounds prevent _____ of moisture from concrete.",
+        options: {
+          a: "Evaporation",
+          b: "Accumulation",
+          c: "Separation",
+          d: "Entrapment"
+        },
+        answer: "a",
+        rationale: "Liquid membrane-forming curing compounds seal the concrete surface to block moisture evaporation during hydration."
+      },
+      {
+        id: 209, topic: "Concrete",
+        q: "How are liquid membrane compounds applied to concrete?",
+        options: {
+          a: "Sprayed",
+          b: "Rolled",
+          c: "Brushed",
+          d: "Sponged"
+        },
+        answer: "a",
+        rationale: "Curing compounds are sprayed evenly onto the slab immediately after finishing and disappearance of surface bleedwater."
+      },
+      {
+        id: 210, topic: "Concrete",
+        q: "The job site must be well _____ when applying curing compounds.",
+        options: {
+          a: "Ventilated",
+          b: "Illuminated",
+          c: "Delineated",
+          d: "Maintained"
+        },
+        answer: "a",
+        rationale: "Solvent- and resin-based curing compounds emit vapours that require thorough ventilation, especially in enclosed basements."
+      },
+      {
+        id: 211, topic: "Concrete",
+        q: "Concrete sets faster in hot, dry, or windy weather than in moderate conditions with no wind. Moderate conditions are temperatures between _____ and _____ degrees Celsius (_____ F and _____ F).",
+        options: {
+          a: "18°C and 24°C (65°F and 75°F)",
+          b: "10°C and 16°C (50°F and 61°F)",
+          c: "24°C and 28°C (75°F and 83°F) range",
+          d: "28°C and 32°C (83°F and 90°F) range"
+        },
+        answer: "a",
+        rationale: "Ideal moderate concrete placement temperatures fall between 18°C and 24°C (65°F and 75°F)."
+      },
+      {
+        id: 212, topic: "Concrete",
+        q: "Concrete does not reach its proper strength potential if it _____ quickly.",
+        options: {
+          a: "Dries",
+          b: "Cures",
+          c: "Sets",
+          d: "Hydrates"
+        },
+        answer: "a",
+        rationale: "If mix water evaporates (dries) too quickly before cement hydration completes, chemical bonding stops and strength is permanently lost."
+      },
+      {
+        id: 213, topic: "Concrete",
+        q: "Drying of the concrete surface must be monitored closely during hot weather to avoid rapid loss of moisture, which may result in _____.",
+        options: {
+          a: "Cracking",
+          b: "Shrinkage",
+          c: "Stratification",
+          d: "Discolouration"
+        },
+        answer: "a",
+        rationale: "Rapid surface evaporation in hot, dry, or windy weather causes plastic shrinkage cracking before the concrete gains tensile strength."
+      },
+      {
+        id: 214, topic: "Concrete",
+        q: "When placing concrete at air temperatures below _____°C (_____°F), fresh concrete must be protected from freezing, which causes a loss of concrete strength.",
+        options: {
+          a: "4°C (40°F)",
+          b: "0°C (32°F)",
+          c: "2°C (36°F) ambient",
+          d: "6°C (43°F) ambient"
+        },
+        answer: "a",
+        rationale: "Cold-weather concreting protection (insulated blankets or heated enclosures) is required whenever air temperatures drop below 4°C (40°F)."
+      },
+      {
+        id: 215, topic: "Concrete",
+        q: "_____ concrete mixture is used on concrete exposed to freeze/thaw cycles and de-icers.",
+        options: {
+          a: "Air-entrained",
+          b: "High-early",
+          c: "Porous mix",
+          d: "Low-slump"
+        },
+        answer: "a",
+        rationale: "Air-entrained concrete contains billions of microscopic air voids that relieve internal pressure when absorbed water freezes and expands."
+      }
+    ];
+
+    const STORAGE_KEY = "ccw_450a_study_set_2_concrete_formwork_v1";
+    const TEST_SIZE = 20;
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let QUESTIONS = [];
+    let userResponses = {};
+    let activePool = "ALL";
+    let activeFilter = "ALL";
+    let currentSlideIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getPoolQuestions(poolName) {
+      if (poolName === "FORMWORK") {
+        return QUESTION_BANK.filter(item => item.topic === "Formwork");
+      }
+      if (poolName === "CONCRETE") {
+        return QUESTION_BANK.filter(item => item.topic === "Concrete");
+      }
+      return QUESTION_BANK;
+    }
+
+    function buildRandomTwentySet(poolName = activePool) {
+      const sourcePool = getPoolQuestions(poolName);
+      const selected = shuffleArray(sourcePool).slice(0, TEST_SIZE);
+      return selected.map(item => {
+        const optionEntries = Object.entries(item.options);
+        const correctText = item.options[item.answer];
+        const shuffledEntries = shuffleArray(optionEntries);
+        const optionsArray = shuffledEntries.map(entry => entry[1]);
+        const newAnswerIndex = optionsArray.indexOf(correctText);
+
+        return {
+          id: item.id,
+          topic: item.topic,
+          q: item.q,
+          options: optionsArray,
+          answer: newAnswerIndex,
+          rationale: item.rationale
+        };
+      });
+    }
+
+    function loadOrInitializeState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.deck) && parsed.deck.length === TEST_SIZE) {
+            QUESTIONS = parsed.deck;
+            userResponses = parsed.responses || {};
+            activePool = parsed.pool || "ALL";
+            syncTabButtons();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not parse saved state, initializing fresh 20-question draw.");
+      }
+
+      QUESTIONS = buildRandomTwentySet("ALL");
+      userResponses = {};
+      activePool = "ALL";
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        deck: QUESTIONS,
+        responses: userResponses,
+        pool: activePool
+      }));
+    }
+
+    function syncTabButtons() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const btnPool = btn.getAttribute("data-pool");
+        const btnFilter = btn.getAttribute("data-filter");
+        if (btnPool) {
+          btn.classList.toggle("active", btnPool === activePool && activeFilter === "ALL");
+        } else {
+          btn.classList.toggle("active", btnFilter === activeFilter && activeFilter !== "ALL");
+        }
+      });
+    }
+
+    function getFilteredQuestions() {
+      if (activeFilter === "ALL") return QUESTIONS;
+      if (activeFilter === "UNANSWERED") {
+        return QUESTIONS.filter(q => userResponses[q.id] === undefined);
+      }
+      if (activeFilter === "MISSED") {
+        return QUESTIONS.filter(q => userResponses[q.id] !== undefined && userResponses[q.id] !== q.answer);
+      }
+      return QUESTIONS;
+    }
+
+    function updateScoreboard() {
+      const answeredIds = Object.keys(userResponses);
+      let totalCorrect = 0;
+
+      QUESTIONS.forEach(q => {
+        if (userResponses[q.id] === q.answer) {
+          totalCorrect++;
+        }
+      });
+
+      const pct = answeredIds.length > 0 ? Math.round((totalCorrect / answeredIds.length) * 100) : 0;
+      document.getElementById("total-score").textContent = `${totalCorrect} / ${answeredIds.length} (${pct}%)`;
+      document.getElementById("answered-pill").textContent = `${answeredIds.length} / ${TEST_SIZE}`;
+      document.getElementById("pool-size-pill").textContent = getPoolQuestions(activePool).length;
+
+      const progressPct = (answeredIds.length / TEST_SIZE) * 100;
+      document.getElementById("progress-fill").style.width = `${progressPct}%`;
+    }
+
+    function renderSlide() {
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        document.getElementById("unit-badge").textContent = "CCW 450A Self Study Set 2";
+        document.getElementById("skill-badge").textContent = "No Questions in Filter";
+        document.getElementById("slide-counter").textContent = "0 of 0";
+        document.getElementById("question-text").textContent =
+          activeFilter === "MISSED"
+            ? "You currently have no missed questions in this 20-question set! Switch back to All Topics or click Shuffle Questions."
+            : "All 20 questions in this set have been answered! Switch back to All Topics to review or click Shuffle Questions.";
+        document.getElementById("options-list").innerHTML = "";
+        document.getElementById("rationale-box").classList.remove("visible");
+        document.getElementById("prev-btn").disabled = true;
+        document.getElementById("next-btn").disabled = true;
+        renderGrid(filtered);
+        updateScoreboard();
+        return;
+      }
+
+      if (currentSlideIndex >= filtered.length) currentSlideIndex = filtered.length - 1;
+      if (currentSlideIndex < 0) currentSlideIndex = 0;
+
+      const currentQ = filtered[currentSlideIndex];
+      const selectedChoice = userResponses[currentQ.id];
+      const isAnswered = selectedChoice !== undefined;
+
+      document.getElementById("unit-badge").textContent = currentQ.topic;
+      document.getElementById("skill-badge").textContent = `Bank #${currentQ.id}`;
+      document.getElementById("slide-counter").textContent = `Slide ${currentSlideIndex + 1} of ${filtered.length} (Bank #${currentQ.id})`;
+      document.getElementById("question-text").textContent = currentQ.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      currentQ.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (isAnswered) {
+          btn.disabled = true;
+          if (idx === currentQ.answer) btn.classList.add("correct");
+          else if (idx === selectedChoice && selectedChoice !== currentQ.answer) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => selectOption(currentQ.id, idx));
+        optionsList.appendChild(btn);
+      });
+
+      const rationaleBox = document.getElementById("rationale-box");
+      const rationaleStatus = document.getElementById("rationale-status");
+      const rationaleText = document.getElementById("rationale-text");
+
+      if (isAnswered) {
+        rationaleBox.classList.add("visible");
+        const correctOptionLabel = `${LETTERS[currentQ.answer]}) ${currentQ.options[currentQ.answer]}`;
+        if (selectedChoice === currentQ.answer) {
+          rationaleStatus.textContent = "✓ Correct!";
+          rationaleStatus.className = "rationale-status pass";
+          rationaleText.textContent = `${currentQ.rationale} (Verified Answer: ${correctOptionLabel})`;
+        } else {
+          const chosenLabel = `${LETTERS[selectedChoice]}) ${currentQ.options[selectedChoice]}`;
+          rationaleStatus.textContent = `✗ Incorrect — You selected ${LETTERS[selectedChoice]} (Correct Answer: ${LETTERS[currentQ.answer]})`;
+          rationaleStatus.className = "rationale-status fail";
+          rationaleText.textContent = `${currentQ.rationale} (Your selection: ${chosenLabel} | Correct: ${correctOptionLabel})`;
+        }
+      } else {
+        rationaleBox.classList.remove("visible");
+      }
+
+      document.getElementById("prev-btn").disabled = currentSlideIndex === 0;
+      document.getElementById("next-btn").disabled = currentSlideIndex === filtered.length - 1;
+
+      renderGrid(filtered);
+      updateScoreboard();
+    }
+
+    function renderGrid(filtered) {
+      const grid = document.getElementById("question-grid");
+      grid.innerHTML = "";
+      filtered.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "grid-dot";
+        btn.textContent = idx + 1;
+        btn.title = `Slide ${idx + 1} (${q.topic}) — Bank #${q.id}`;
+        if (idx === currentSlideIndex) btn.classList.add("current");
+        if (userResponses[q.id] !== undefined) {
+          if (userResponses[q.id] === q.answer) btn.classList.add("answered-correct");
+          else btn.classList.add("answered-wrong");
+        }
+        btn.addEventListener("click", () => {
+          currentSlideIndex = idx;
+          renderSlide();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectOption(questionId, optionIdx) {
+      userResponses[questionId] = optionIdx;
+      saveState();
+      renderSlide();
+    }
+
+    // Event Listeners
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      }
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      if (currentSlideIndex < filtered.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      }
+    });
+
+    document.getElementById("retry-slide-btn").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      if (!filtered[currentSlideIndex]) return;
+      delete userResponses[filtered[currentSlideIndex].id];
+      saveState();
+      renderSlide();
+    });
+
+    document.getElementById("shuffle-deck-btn").addEventListener("click", () => {
+      const hasAnswers = Object.keys(userResponses).length > 0;
+      if (hasAnswers && !confirm("Shuffling questions will draw a new 20-question set and clear your current scores. Continue?")) {
+        return;
+      }
+      QUESTIONS = buildRandomTwentySet(activePool);
+      userResponses = {};
+      activeFilter = "ALL";
+      syncTabButtons();
+      currentSlideIndex = 0;
+      saveState();
+      renderSlide();
+
+      const shuffleBtn = document.getElementById("shuffle-deck-btn");
+      const originalText = shuffleBtn.textContent;
+      shuffleBtn.textContent = "✓ Questions Shuffled!";
+      setTimeout(() => {
+        shuffleBtn.textContent = originalText;
+      }, 1400);
+    });
+
+    document.getElementById("reset-all-btn").addEventListener("click", () => {
+      if (confirm("Reset your answers and score for this 20-question set?")) {
+        userResponses = {};
+        saveState();
+        currentSlideIndex = 0;
+        renderSlide();
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const newPool = btn.getAttribute("data-pool");
+        const newFilter = btn.getAttribute("data-filter");
+
+        if (newPool && newPool !== activePool) {
+          const hasAnswers = Object.keys(userResponses).length > 0;
+          if (hasAnswers && !confirm("Switching topic pools will draw a new 20-question set and reset current scores. Continue?")) {
+            return;
+          }
+          activePool = newPool;
+          activeFilter = "ALL";
+          QUESTIONS = buildRandomTwentySet(activePool);
+          userResponses = {};
+          currentSlideIndex = 0;
+          saveState();
+          syncTabButtons();
+          renderSlide();
+          return;
+        }
+
+        if (newPool) {
+          activePool = newPool;
+        }
+        activeFilter = newFilter;
+        currentSlideIndex = 0;
+        syncTabButtons();
+        renderSlide();
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") document.getElementById("next-btn").click();
+      if (e.key === "ArrowLeft") document.getElementById("prev-btn").click();
+    });
+
+    // Initialize
+    loadOrInitializeState();
+    renderSlide();
+  </script>
+</body>
+</html>
